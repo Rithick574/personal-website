@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rithick Parangen — Notes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0F0E}
+a{color:#E6EDEA;transition:color .15s,border-color .15s}a:hover{color:#3DDC97}
+button{font:inherit;cursor:pointer;transition:background-color .15s,border-color .15s}
+</style>
+</helmet>
+<div style="background: #0B0F0E; color: #E6EDEA; font-family: Inter, system-ui, sans-serif; min-height: 100vh">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; box-sizing: border-box">
+
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 20px 0; border-bottom: 1px solid #1E2A26">
+<a href="Home.dc.html" style="font-family: 'JetBrains Mono', monospace; font-size: 15px; text-decoration: none; padding: 12px 0">rithick@kerala:<span style="color: {{accent}}">~</span>$</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px; font-family: 'JetBrains Mono', monospace; font-size: 14px">
+<a href="Home.dc.html" style="padding: 12px; text-decoration: none">/home</a>
+<a href="Work.dc.html" style="padding: 12px; text-decoration: none">/work</a>
+<a href="Experience.dc.html" style="padding: 12px; text-decoration: none">/experience</a>
+<a href="About.dc.html" style="padding: 12px; text-decoration: none">/about</a>
+<a href="Notes.dc.html" aria-current="page" style="padding: 12px; text-decoration: none; color: {{accent}}">/notes</a>
+<a href="#resume" style="margin-left: 8px; padding: 11px 14px; text-decoration: none; border: 1px solid #2C3B36; border-radius: 8px">resume.pdf</a>
+</nav>
+</header>
+
+<section style="padding: 72px 0 40px; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: {{accent}}">// notes</p>
+<h1 style="margin: 0; font-size: 52px; letter-spacing: -0.025em; font-weight: 700; line-height: 1.08">Notes</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #A9B8B2; max-width: 680px">Engineering learnings, debugging stories and experiments from building software. Everything below is a draft for now.</p>
+</section>
+
+<div role="group" aria-label="Filter by topic" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-bottom: 24px; border-bottom: 1px solid #1E2A26">
+<sc-for list="{{ topics }}" as="t" hint-placeholder-count="5">
+<button type="button" aria-pressed="{{ t.pressed }}" onClick="{{ t.pick }}" style="min-height: 44px; padding: 0 16px; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 13px; background: {{ t.bg }}; color: {{ t.fg }}; border: 1px solid {{ t.bd }}">{{ t.label }}</button>
+</sc-for>
+<span style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8FA39B">{{ count }}</span>
+</div>
+
+<section id="notes" style="padding: 0 0 72px">
+<sc-for list="{{ notes }}" as="n" hint-placeholder-count="6">
+<article style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 26px 0; border-bottom: 1px solid #1E2A26">
+<div style="flex: 0 0 180px; display: flex; flex-direction: column; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px"><span style="color: #8FA39B">{{ n.date }}</span><span style="color: {{ n.color }}">{{ n.topic }}</span></div>
+<div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3">{{ n.title }}</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A9B8B2">{{ n.blurb }}</p>
+</div>
+</article>
+</sc-for>
+</section>
+
+<footer style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 28px 0 40px; border-top: 1px solid #1E2A26; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8FA39B">
+<span>© 2026 Rithick Parangen</span>
+<span><a href="https://github.com/Rithick574" style="color: #8FA39B">github</a> · <a href="https://www.linkedin.com/in/rithick-parangen-678167214/" style="color: #8FA39B">linkedin</a></span>
+</footer>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#3DDC97","options":["#3DDC97","#5AB4FF","#F5A524"]},"$preview":{"width":1440,"height":1340}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var accent = this.props.accent ?? '#3DDC97';
+    var sel = (this.state && this.state.topic) || 'All';
+    var all = [
+      { date: '[DRAFT]', topic: 'Debugging', title: 'Why our uptime monitor cried wolf', blurb: 'Idle CPU throttling on Azure Container Apps, infrequent polling, and the app-side fixes that stopped the false alerts.' },
+      { date: '[DRAFT]', topic: 'Node.js', title: 'Streaming big Excel files with Piscina workers', blurb: 'Keeping large uploads off the main thread with streams and a worker pool.' },
+      { date: '[DRAFT]', topic: 'Node.js', title: 'When a worker dies mid-file', blurb: 'Recovering jobs and cleaning up resources after a worker fails.' },
+      { date: '[DRAFT]', topic: 'Databases', title: 'Read the query plan before you add an index', blurb: 'What I look at in PostgreSQL before reaching for an index.' },
+      { date: '[DRAFT]', topic: 'Node.js', title: "Keepalive timers that don't block shutdown", blurb: 'setInterval, .unref(), and why the difference matters in a long-running service.' },
+      { date: '[DRAFT]', topic: 'Experiments', title: 'Building with AI coding agents', blurb: 'What changes when Claude Code and Cursor are part of everyday work.' }
+    ];
+    var self = this;
+    var topics = ['All', 'Debugging', 'Node.js', 'Databases', 'Experiments'].map(function (t) {
+      var on = t === sel;
+      return {
+        label: t,
+        pressed: on ? 'true' : 'false',
+        bg: on ? accent : 'transparent',
+        fg: on ? '#0B0F0E' : '#E6EDEA',
+        bd: on ? accent : '#2C3B36',
+        pick: function () { self.setState({ topic: t }); }
+      };
+    });
+    var notes = all.filter(function (n) { return sel === 'All' || n.topic === sel; }).map(function (n) {
+      return Object.assign({}, n, { color: accent });
+    });
+    return {
+      accent: accent,
+      topics: topics,
+      notes: notes,
+      count: notes.length + (notes.length === 1 ? ' note' : ' notes')
+    };
+  }
+}
+</script>
+</body>
+</html>

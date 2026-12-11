@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* Design tokens — direction A, "Ops Console" */
+@theme {
+  --color-bg: #0b0f0e;
+  --color-surface: #0f1513;
+  --color-line: #1e2a26;
+  --color-line-strong: #2c3b36;
+  --color-ink: #e6edea;
+  --color-ink-2: #c9d4d0;
+  --color-ink-3: #a9b8b2;
+  --color-muted: #8fa39b; /* 4.5:1 on bg — don't go darker */
+  --color-accent: #3ddc97;
+  --color-warn: #f5c451;
+
+  --animate-blink: blink 1.1s steps(1, end) infinite;
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    color-scheme: dark;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+  a {
+    color: inherit;
+    transition:
+      color 150ms,
+      border-color 150ms,
+      background-color 150ms;
+  }
+  a:hover {
+    color: var(--color-accent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-bg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
