@@ -1,6 +1,6 @@
 # Rithick Parangen — personal website
 
-Built with Next.js 16 (App Router), React 19, Tailwind CSS v4 and TypeScript. It is exported as a fully static site (`output: "export"`), so the `out/` folder can be hosted anywhere.
+Built with Next.js 16 (App Router), React 19, Tailwind CSS v4 and TypeScript. Every page is prerendered at build time. The one exception is `/api/ask`, which runs on the server because it holds the OpenRouter key, so deploy it to a Node host such as [Vercel](https://vercel.com).
 
 The layout and style follow [abhishekpp.site](https://www.abhishekpp.site/):
 - grid background with light and dark themes
@@ -23,7 +23,7 @@ The layout and style follow [abhishekpp.site](https://www.abhishekpp.site/):
 npm install
 npm run dev      # http://localhost:3000
 npm run lint
-npm run build    # static site in out/
+npm run build    # production build (npm start serves it)
 ```
 
 ## Editing content
@@ -74,9 +74,33 @@ The guestbook uses [giscus](https://giscus.app), which stores comments in GitHub
 2. Install the giscus app on it.
 3. Copy the repo, repo ID, category and category ID into `site.giscus`.
 
+## Ask page (`/ask`)
+
+An AI agent that answers visitors' questions about you, using open LLMs through [OpenRouter](https://openrouter.ai).
+
+**How it answers:** everything it knows comes from `src/content/` (`src/lib/ask-context.ts` builds its instructions from those files). Edit your content and the agent stays in sync. It is told to say "I don't know" rather than invent things, and to stay on topic.
+
+**Setup:**
+1. Create an API key at [openrouter.ai/keys](https://openrouter.ai/keys).
+2. Copy `.env.example` to `.env.local` and set `OPENROUTER_API_KEY`.
+3. On Vercel, add the same variable under Project → Settings → Environment Variables.
+
+Until a key is set, the page still loads but tells visitors the agent is off, and shows your email.
+
+**Models:** by default it tries free models in order (`google/gemma-4-31b-it:free`, then `nvidia/nemotron-3.5-lightning:free`, then `openrouter/free`). To change them, set `OPENROUTER_MODELS` to a comma-separated list.
+
+Free models have daily request limits on OpenRouter. Adding a few dollars of credit raises the limit.
+
+**Limits:**
+- Questions are capped at 500 characters.
+- Only the last 10 messages are sent to the model.
+- Answers are capped at about 700 tokens.
+- Each IP can ask 8 questions a minute.
+- Requests from other websites are refused.
+
 ## Notes
 
 - **Heatmap data:** the GitHub heatmap loads in the browser from `github-contributions-api.jogruber.de`. If the request fails, the heatmap is hidden.
 - **The cat:** it is [oneko.js](https://github.com/adryd325/oneko.js) (MIT), served from `public/oneko/`. One local change was made to the script: optional `data-start-x` / `data-start-y` attributes, so that on phones the cat starts in the bottom-right corner. You can toggle the cat from the ⌘K palette.
-- **Not included:** the reference site's visitor counter, Insights chart and quote card. They need a backend or analytics service.
+- **Not included:** the reference site's Insights (visitors/views) chart. It needs an analytics service.
 - **`portfolio-v1.0/`:** a separate reference repo. It is gitignored and excluded from lint and type checks.

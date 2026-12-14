@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Calendar, PenLine } from "lucide-react";
+import { ArrowRight, Calendar, PenLine, Sparkles } from "lucide-react";
 import { Certifications } from "@/components/Certifications";
 import { Contact } from "@/components/Contact";
 import { Education } from "@/components/Education";
@@ -89,6 +89,23 @@ export default function HomePage() {
           <ShowAll href="/blog">Show all blogs</ShowAll>
         </section>
       )}
+
+      <section aria-labelledby="ask" className="mt-20">
+        <h2 id="ask" className="text-2xl font-bold tracking-tight">
+          Ask me anything
+        </h2>
+        <p className="mt-1 text-sm text-muted-foreground">Skip the scrolling and ask my AI assistant about my work.</p>
+        <Link
+          href="/ask"
+          className="mt-6 flex items-center gap-3 rounded-2xl border bg-background p-5 text-sm text-muted-foreground hover:bg-muted/50"
+        >
+          <Sparkles size={16} />
+          <span className="flex-1">Projects, stack, experience, fit for your team.</span>
+          <span className="flex items-center gap-1.5 font-medium text-foreground">
+            Ask now <ArrowRight size={14} />
+          </span>
+        </Link>
+      </section>
 
       <section aria-labelledby="guestbook" className="mt-20">
         <h2 id="guestbook" className="text-2xl font-bold tracking-tight">

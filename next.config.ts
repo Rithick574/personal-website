@@ -1,8 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Fully static site: `next build` writes plain HTML/CSS/JS to `out/`.
-  output: "export",
+  // Pages are still prerendered at build time; only /api/ask runs on the server
+  // (it holds the OpenRouter key), so deploy to a Node host such as Vercel.
   images: { unoptimized: true },
   turbopack: {
     rules: {

@@ -50,6 +50,7 @@ export const nav = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/work", label: "Work" },
+  { href: "/ask", label: "Ask" },
 ] as const;
 
 export const moreNav = [
