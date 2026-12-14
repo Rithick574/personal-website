@@ -23,8 +23,12 @@ export function Footer() {
             />
           )}
           <p>© 2026 {site.name}</p>
-          <p className="flex items-center gap-1">
-            Built with love <Heart size={11} />, music <Music size={11} /> &amp; coffee <Coffee size={11} />
+          <p className="group flex w-fit items-center gap-1">
+            Built with love{" "}
+            <Heart
+              size={11}
+              className="transition-[color,fill,transform] duration-200 group-hover:scale-125 group-hover:fill-red-500 group-hover:text-red-500"
+            />, music <Music size={11} /> &amp; coffee <Coffee size={11} />
           </p>
         </div>
         <div className="flex items-center gap-2">

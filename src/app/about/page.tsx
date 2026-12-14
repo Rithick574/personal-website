@@ -93,11 +93,11 @@ export default function AboutPage() {
         <h2 className="text-xl font-bold tracking-tight">Principles</h2>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           {about.principles.map((p, i) => (
-            <div key={p.title} className="rounded-xl border bg-background p-4">
-              <h3 className="font-semibold">
+            <div key={p.title} className="rounded-2xl border bg-background p-5 sm:p-6">
+              <h3 className="text-[17px] font-semibold tracking-tight">
                 {String(i + 1).padStart(2, "0")}. {p.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.body}</p>
+              <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground">{p.body}</p>
             </div>
           ))}
         </div>

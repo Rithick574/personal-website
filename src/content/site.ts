@@ -35,6 +35,12 @@ export const site = {
   playlist: [{ title: "Leanin (Slowed)", artist: "CorMill", src: "/music/leanin-slowed.m4a" }] as { title: string; artist: string; src: string }[],
 
   github: { username: "Rithick574", url: "https://github.com/Rithick574" },
+  /** Images in the hover cards on the hero's social icons. Replace with real screenshots any time (800×400 works well). */
+  previews: {
+    github: "/images/previews/github.jpg",
+    linkedin: "/images/previews/linkedin.jpg",
+    x: "/images/previews/x.jpg",
+  } as { github: string | null; linkedin: string | null; x: string | null },
   linkedin: "https://www.linkedin.com/in/rithick-parangen-678167214/",
   x: "https://x.com/RITHICK____" as string | null,
 

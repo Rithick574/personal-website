@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Bot, CandlestickChart, Hexagon, SquareTerminal, Zap } from "lucide-react";
+import { Bot, CandlestickChart, Hexagon, SquareTerminal } from "lucide-react";
 import {
   siAntdesign, siApachekafka, siBootstrap, siBun, siClaude, siClerk, siCloudflare, siCloudinary, siDart,
   siCursor, siDbeaver, siFirebase, siNumpy, siPandas, siRazorpay, siScikitlearn, siVite, siVitest, siWhatsapp, siZod, siDocker, siDrizzle, siEjs, siElasticsearch, siExpress, siFastapi, siGit,
@@ -28,7 +28,7 @@ const brands: Record<string, SimpleIcon> = {
 };
 
 /** Brands Simple Icons doesn't ship (trademark removals) get a neutral glyph instead of a logo. */
-const glyphs: Record<string, LucideIcon> = { ChatGPT: Bot, "Grok Build": SquareTerminal, Groq: Zap, Hygraph: Hexagon, "MetaTrader 5": CandlestickChart };
+const glyphs: Record<string, LucideIcon> = { ChatGPT: Bot, "Grok Build": SquareTerminal, Hygraph: Hexagon, "MetaTrader 5": CandlestickChart };
 
 function isDark(hex: string) {
   const n = parseInt(hex, 16);

@@ -1,12 +1,9 @@
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, FileText, Mail, MessageCircle } from "lucide-react";
+import { ArrowRight, BadgeCheck, FileText, MessageCircle } from "lucide-react";
 import { site } from "@/content/site";
-import { GithubIcon, LinkedinIcon, WhatsappIcon, XIcon } from "@/lib/icons";
 import { CoverArt } from "./CoverArt";
 import { Avatar, LocalClock, MusicPlayer, RoleRotator, SantaHat } from "./HeroClient";
-import { PaletteButton } from "./PaletteButton";
-
-const iconLink = "rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground";
+import { SocialLinks } from "./SocialLinks";
 
 export function Hero() {
   return (
@@ -63,47 +60,7 @@ export function Hero() {
         <ArrowRight size={15} />
       </Link>
 
-      <ul aria-label="Social links" className="mt-6 flex items-center gap-1.5">
-        {site.x && (
-          <li>
-            <a href={site.x} target="_blank" rel="noopener noreferrer" aria-label="X" className={iconLink}>
-              <XIcon size={17} />
-            </a>
-          </li>
-        )}
-        <li>
-          <a href={site.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={`${iconLink} inline-flex`}>
-            <LinkedinIcon size={19} />
-          </a>
-        </li>
-        <li>
-          <a href={site.github.url} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className={`${iconLink} inline-flex`}>
-            <GithubIcon size={18} />
-          </a>
-        </li>
-        {site.whatsapp && (
-          <li>
-            <a href={site.whatsapp.url} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className={`${iconLink} inline-flex`}>
-              <WhatsappIcon size={18} />
-            </a>
-          </li>
-        )}
-        {site.email && (
-          <li>
-            <a href={`mailto:${site.email}`} aria-label="Email" className={`${iconLink} inline-flex`}>
-              <Mail size={19} strokeWidth={1.7} />
-            </a>
-          </li>
-        )}
-        <li>
-          <Link href="/resume" aria-label="Resume" className={`${iconLink} inline-flex`}>
-            <FileText size={19} strokeWidth={1.7} />
-          </Link>
-        </li>
-        <li>
-          <PaletteButton className={`${iconLink} inline-flex cursor-pointer`} />
-        </li>
-      </ul>
+      <SocialLinks />
 
       <div className="mt-6">
         <MusicPlayer />

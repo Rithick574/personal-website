@@ -6,5 +6,5 @@ export const techStack = [
   "PostgreSQL", "MySQL", "MongoDB", "Redis", "Elasticsearch", "Kafka", "Prisma", "Drizzle", "TypeORM", "Hygraph",
   "Clerk", "Docker", "Kubernetes", "Terraform", "AWS", "Azure", "Cloudflare", "Vercel", "Nginx", "GitHub Actions",
   "Git", "GitHub", "GitLab", "Postman", "DBeaver", "Notion",
-  "Claude", "ChatGPT", "Gemini", "Grok Build", "Groq",
+  "Claude", "ChatGPT", "Gemini", "Grok Build",
 ];
