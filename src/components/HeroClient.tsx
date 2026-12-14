@@ -165,10 +165,15 @@ export function RoleRotator({ roles, every = 2000 }: { roles: readonly string[];
 
   const cls = "text-lg font-medium tracking-wide text-muted-foreground";
   if (still) return <p className={cls}>{roles.join(" · ")}</p>;
+  // The invisible longest role reserves a stable width, so whatever sits beside it doesn't jump as roles change.
+  const longest = roles.reduce((a, b) => (b.length > a.length ? b : a), "");
   return (
-    <p className={`${cls} h-7 overflow-hidden`}>
+    <p className={`${cls} relative h-7 overflow-hidden`}>
       <span className="sr-only">{roles.join(" and ")}</span>
-      <span key={i} aria-hidden="true" className="animate-role-in inline-block">
+      <span aria-hidden="true" className="invisible whitespace-nowrap">
+        {longest}
+      </span>
+      <span key={i} aria-hidden="true" className="animate-role-in absolute top-0 left-0 whitespace-nowrap">
         {roles[i]}
       </span>
     </p>

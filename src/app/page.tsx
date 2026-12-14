@@ -143,7 +143,7 @@ export default function HomePage() {
           className="mt-6 flex items-center gap-3 rounded-2xl border bg-background p-5 text-sm text-muted-foreground hover:bg-muted/50"
         >
           <PenLine size={16} />
-          <span className="flex-1">Sign in with GitHub and leave a note.</span>
+          <span className="flex-1">Sign in with Google or GitHub and leave a note.</span>
           <span className="flex items-center gap-1.5 font-medium text-foreground">
             View guestbook <ArrowRight size={14} />
           </span>

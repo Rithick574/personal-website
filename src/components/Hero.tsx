@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, FileText, MessageCircle } from "lucide-react";
 import { site } from "@/content/site";
+import { CountryFlags } from "./CountryFlags";
 import { CoverArt } from "./CoverArt";
 import { Avatar, LocalClock, MusicPlayer, RoleRotator, SantaHat } from "./HeroClient";
 import { SocialLinks } from "./SocialLinks";
@@ -32,7 +33,10 @@ export function Hero() {
           {site.name}
           <BadgeCheck size={28} className="fill-sky-500 text-white dark:text-background" aria-label="Verified" />
         </h1>
-        <RoleRotator roles={site.roles} />
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <RoleRotator roles={site.roles} />
+          <CountryFlags />
+        </div>
       </div>
 
       <div className="mt-5 flex flex-wrap gap-3">

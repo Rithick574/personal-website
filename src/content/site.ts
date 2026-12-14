@@ -47,8 +47,13 @@ export const site = {
   /** Contact form: a Web3Forms access key (free, web3forms.com). Until set, the form opens the visitor's mail app. */
   web3formsKey: null as string | null,
 
-  /** Guestbook via giscus (GitHub Discussions). Fill from https://giscus.app once a repo is set up. */
-  giscus: null as null | { repo: string; repoId: string; category: string; categoryId: string },
+  /** Countries I've been to — shown as flags in the header. `code` is the ISO 3166 code of an SVG in public/flags. */
+  countriesVisited: [
+    { code: "in", name: "India" },
+    { code: "tr", name: "Türkiye" },
+    { code: "sa", name: "Saudi Arabia" },
+  ] as { code: string; name: string }[],
+
 
   /** Visitor counter (abacus.jasoncameron.dev, free, no account). Each browser is counted once; localhost is never counted. null hides it. */
   visitorCounter: { namespace: "rp-portfolio-site", key: "visits" } as null | { namespace: string; key: string },

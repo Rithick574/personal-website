@@ -66,12 +66,29 @@ Messages from "Send a Message" are emailed to `site.email` through [FormSubmit](
 
 If sending fails, the visitor gets a link to open the message in their own mail app. To use [Web3Forms](https://web3forms.com) instead, put its access key in `site.web3formsKey`.
 
-### Guestbook (optional)
+### Guestbook (`/guestbook`)
 
-The guestbook uses [giscus](https://giscus.app), which stores comments in GitHub Discussions:
-1. Use a public repo with Discussions enabled.
-2. Install the giscus app on it.
-3. Copy the repo, repo ID, category and category ID into `site.giscus`.
+Visitors sign in with **Google** or **GitHub** and leave a note. Notes can be liked; you can pin or delete any note. It's built on [Arctic](https://arcticjs.dev) (OAuth), a signed session cookie ([jose](https://github.com/panva/jose)) and Postgres. Until it's configured, the page shows "opens soon".
+
+**1. Database:** create a free Postgres database, for example [Neon](https://neon.tech) (Vercel → Storage → Neon also works). Copy its **pooled** connection string into `DATABASE_URL`. The tables are created automatically on first use.
+
+**2. Session secret:** run `openssl rand -base64 32` and put the result in `AUTH_SECRET`.
+
+**3. Google sign-in:** [Google Cloud Console](https://console.cloud.google.com/apis/credentials) → Create credentials → OAuth client ID → Web application.
+- Authorized redirect URIs: `https://rithick.online/api/guestbook/auth/google/callback` (add `http://localhost:3000/api/guestbook/auth/google/callback` for local testing).
+- Copy the client ID and secret into `AUTH_GOOGLE_ID` / `AUTH_GOOGLE_SECRET`.
+- Set the OAuth consent screen's publishing status to "In production". Only the basic profile scopes are requested, so Google doesn't need to verify the app.
+
+**4. GitHub sign-in:** [GitHub → Settings → Developer settings → OAuth Apps](https://github.com/settings/developers) → New OAuth App.
+- Homepage URL: `https://rithick.online`
+- Authorization callback URL: `https://rithick.online/api/guestbook/auth/github/callback`
+- Copy the client ID and a new client secret into `AUTH_GITHUB_ID` / `AUTH_GITHUB_SECRET`. A GitHub OAuth app has a single callback URL, so make a second app for `http://localhost:3000` if you want to test locally.
+
+**5. Admin:** put your GitHub username and/or Google email in `GUESTBOOK_ADMINS` (comma-separated). When signed in as an admin you get pin and delete buttons on every note.
+
+Add the same variables in Vercel → Project → Settings → Environment Variables and redeploy.
+
+**Limits:** notes are up to 500 characters, 3 per person per day. Only the display name and the note are stored, never emails. The cookie holds a signed session for 30 days.
 
 ## Ask page (`/ask`)
 
