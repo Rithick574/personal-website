@@ -52,6 +52,7 @@ export const nav = [
 
 export const moreNav = [
   { href: "/projects", label: "Projects", description: "Things I've built" },
+  { href: "/certifications", label: "Certifications", description: "Licenses & credentials" },
   { href: "/blog", label: "Blog", description: "Notes and write-ups" },
   { href: "/guestbook", label: "Guestbook", description: "Leave a note" },
   { href: "/resume", label: "Resume", description: "The one-page version" },

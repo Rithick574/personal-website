@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, MapPin } from "lucide-react";
 import type { Experience } from "@/content/experience";
 import { TechTiles } from "./ui";
 
@@ -42,11 +42,18 @@ export function ExperienceHeader({ exp }: { exp: Experience }) {
           )}
           {exp.current && <WorkingBadge />}
         </h3>
-        <p className="text-muted-foreground">{exp.role}</p>
+        <p className="text-muted-foreground">
+          {exp.role} <span className="text-sm">· {exp.employment}</span>
+        </p>
+        <p className="mt-0.5 flex items-start gap-1.5 text-sm text-muted-foreground">
+          <MapPin size={14} className="mt-[3px] shrink-0" aria-label="Location" />
+          <span>
+            {exp.location} · {exp.workMode}
+          </span>
+        </p>
       </div>
-      <div className="flex flex-col gap-0.5 text-sm text-muted-foreground sm:items-end">
+      <div className="text-sm text-muted-foreground sm:text-right">
         <span>{exp.period}</span>
-        <span>{exp.location}</span>
       </div>
     </div>
   );

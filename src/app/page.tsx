@@ -31,8 +31,9 @@ export default function HomePage() {
       </section>
 
       <section aria-labelledby="certifications" className="mt-20">
-        <SectionHeading id="certifications" eyebrow="Licenses & certifications" title="Certifications" />
+        <SectionHeading id="certifications" eyebrow="Credentials" title={`Licenses & certifications (${certifications.length})`} />
         <Certifications items={certifications} />
+        <ShowAll href="/certifications">View all licenses &amp; certifications</ShowAll>
       </section>
 
       <section aria-labelledby="projects" className="mt-20">

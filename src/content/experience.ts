@@ -6,7 +6,9 @@ export type Experience = {
   url: string | null;
   role: string;
   period: string;
-  location: string;
+  employment: string; // e.g. "Full-time"
+  location: string; // company location
+  workMode: string; // e.g. "Remote"
   current: boolean;
   points: string[];
   stack: string[];
@@ -22,7 +24,9 @@ export const experiences: Experience[] = [
     url: null,
     role: "Jr. Full Stack Developer",
     period: "Aug 2025 – Present",
-    location: "Remote · Full-time",
+    employment: "Full-time",
+    location: "Sharon Hill, Pennsylvania, United States",
+    workMode: "Remote",
     current: true,
     points: [
       "Work across the stack on a healthcare platform, building frontend and backend features end to end with React and NestJS.",
@@ -68,7 +72,9 @@ export const experiences: Experience[] = [
     url: null,
     role: "Jr. Full Stack Developer",
     period: "Dec 2024 – Aug 2025",
-    location: "Remote · Full-time",
+    employment: "Full-time",
+    location: "Chicago, Illinois, United States",
+    workMode: "Remote",
     current: false,
     // TODO(Rithick): add what you worked on here — LinkedIn only lists the skills (AWS, PostgreSQL +4).
     points: [
