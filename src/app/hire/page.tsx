@@ -7,11 +7,11 @@ import { LocalClock } from "@/components/HeroClient";
 import { Container, Label, PageHeader } from "@/components/ui";
 import { hire } from "@/content/hire";
 import { site } from "@/content/site";
-import { LinkedinIcon } from "@/lib/icons";
+import { LinkedinIcon, WhatsappIcon } from "@/lib/icons";
 
 export const metadata: Metadata = {
   title: "Hire me",
-  description: `${site.name}'s availability, the kind of work he takes on, and how to reach him.`,
+  description: `${site.name}: availability, the kind of work I take on, and how to reach me.`,
 };
 
 function Chips({ items }: { items: readonly string[] }) {
@@ -48,6 +48,9 @@ function ContactRow({ icon, label, children }: { icon: ReactNode; label: string;
 }
 
 export default function HirePage() {
+  const whatsapp = site.whatsapp
+    ? `${site.whatsapp.url}?text=${encodeURIComponent(`Hi ${site.shortName}, I found you through your portfolio.`)}`
+    : null;
   const mailto = site.email ? `mailto:${site.email}?subject=${encodeURIComponent("Let's work together")}` : site.linkedin;
 
   return (
@@ -90,9 +93,18 @@ export default function HirePage() {
         <h2 id="reach" className="text-3xl font-bold tracking-tight sm:text-4xl">
           Let&apos;s build something <span className="text-emerald-600 dark:text-emerald-400">solid.</span>
         </h2>
-        <p className="mt-3 text-muted-foreground">The easiest way to reach me — just email.</p>
+        <p className="mt-3 text-muted-foreground">
+          {site.whatsapp ? "For the fastest reply, message me on WhatsApp — or just email." : "The easiest way to reach me — just email."}
+        </p>
 
         <ul className="mt-8 overflow-hidden rounded-2xl border bg-background">
+          {site.whatsapp && (
+            <ContactRow icon={<WhatsappIcon size={17} />} label="WhatsApp · fastest response">
+              <a href={whatsapp ?? site.whatsapp.url} target="_blank" rel="noopener noreferrer" className="font-medium hover:underline">
+                {site.whatsapp.number}
+              </a>
+            </ContactRow>
+          )}
           {site.email && (
             <ContactRow icon={<Mail size={17} strokeWidth={1.7} />} label="Email">
               <CopyEmail email={site.email} />
@@ -119,9 +131,24 @@ export default function HirePage() {
         </ul>
 
         <div className="mt-6 flex flex-wrap gap-3">
+          {whatsapp && (
+            <a
+              href={whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-10 items-center gap-2 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground hover:opacity-90"
+            >
+              <WhatsappIcon size={15} />
+              Chat on WhatsApp
+            </a>
+          )}
           <a
             href={mailto}
-            className="inline-flex h-10 items-center gap-2 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground hover:opacity-90"
+            className={
+              whatsapp
+                ? "inline-flex h-10 items-center gap-2 rounded-full border bg-background px-5 text-sm font-medium hover:bg-muted"
+                : "inline-flex h-10 items-center gap-2 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground hover:opacity-90"
+            }
           >
             <Mail size={16} />
             Email me

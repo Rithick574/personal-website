@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Coffee, Heart, Home, Music } from "lucide-react";
 import { site } from "@/content/site";
-import { GithubIcon, LinkedinIcon, XIcon } from "@/lib/icons";
+import { GithubIcon, LinkedinIcon, WhatsappIcon, XIcon } from "@/lib/icons";
 import { PeekCat } from "./PeekCat";
 
 const btn = "flex size-8 items-center justify-center rounded-md border bg-background text-muted-foreground hover:text-foreground";
@@ -42,6 +42,11 @@ export function Footer() {
           <a href={site.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={btn}>
             <LinkedinIcon size={15} />
           </a>
+          {site.whatsapp && (
+            <a href={site.whatsapp.url} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className={btn}>
+              <WhatsappIcon size={14} />
+            </a>
+          )}
         </div>
       </div>
     </footer>

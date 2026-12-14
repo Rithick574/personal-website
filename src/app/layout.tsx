@@ -13,6 +13,7 @@ const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono"
 const caveat = Caveat({ subsets: ["latin"], variable: "--font-caveat" });
 
 export const metadata: Metadata = {
+  ...(site.url && { metadataBase: new URL(site.url) }),
   title: { default: `${site.name} | ${site.title}`, template: `%s | ${site.name}` },
   description: site.bio,
 };

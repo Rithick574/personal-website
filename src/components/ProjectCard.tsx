@@ -8,8 +8,19 @@ const tone = { green: "bg-emerald-500", amber: "bg-amber-500", gray: "bg-muted-f
 
 export function ProjectImage({ project, className = "" }: { project: Project; className?: string }) {
   return project.image ? (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={project.image} alt={`${project.name} screenshot`} className={`size-full object-cover object-top ${className}`} />
+    <span className="relative block size-full">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={project.image}
+        alt={`${project.name} ${project.mockup ? "illustration" : "screenshot"}`}
+        className={`size-full object-cover object-top ${className}`}
+      />
+      {project.mockup && (
+        <span className="absolute right-2 bottom-2 rounded-md border bg-background/85 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground backdrop-blur-sm">
+          Illustration
+        </span>
+      )}
+    </span>
   ) : (
     <div
       aria-hidden="true"

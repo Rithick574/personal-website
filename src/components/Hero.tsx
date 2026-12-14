@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, FileText, Mail, MessageCircle } from "lucide-react";
 import { site } from "@/content/site";
-import { GithubIcon, LinkedinIcon, XIcon } from "@/lib/icons";
+import { GithubIcon, LinkedinIcon, WhatsappIcon, XIcon } from "@/lib/icons";
 import { CoverArt } from "./CoverArt";
 import { Avatar, LocalClock, MusicPlayer, RoleRotator, SantaHat } from "./HeroClient";
 import { PaletteButton } from "./PaletteButton";
@@ -81,6 +81,13 @@ export function Hero() {
             <GithubIcon size={18} />
           </a>
         </li>
+        {site.whatsapp && (
+          <li>
+            <a href={site.whatsapp.url} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className={`${iconLink} inline-flex`}>
+              <WhatsappIcon size={18} />
+            </a>
+          </li>
+        )}
         {site.email && (
           <li>
             <a href={`mailto:${site.email}`} aria-label="Email" className={`${iconLink} inline-flex`}>

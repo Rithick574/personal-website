@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Calendar, PenLine, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Calendar, PenLine, Sparkles } from "lucide-react";
 import { Certifications } from "@/components/Certifications";
 import { Contact } from "@/components/Contact";
 import { Education } from "@/components/Education";
@@ -8,12 +8,14 @@ import { GithubActivity } from "@/components/GithubActivity";
 import { Hero } from "@/components/Hero";
 import { ProjectCard } from "@/components/ProjectCard";
 import { QuoteCard } from "@/components/QuoteCard";
+import { ShipReplay } from "@/components/ShipReplay";
 import { Container, Label, SectionHeading, ShowAll, TechChip } from "@/components/ui";
 import { posts } from "@/content/blog";
 import { certifications } from "@/content/certifications";
 import { education } from "@/content/education";
 import { experiences } from "@/content/experience";
 import { projects } from "@/content/projects";
+import { site } from "@/content/site";
 import { techStack } from "@/content/stack";
 
 export default function HomePage() {
@@ -30,6 +32,30 @@ export default function HomePage() {
           ))}
         </div>
         <ShowAll href="/work">Show all work experiences</ShowAll>
+      </section>
+
+      <section aria-labelledby="workflow" className="mt-20">
+        <p className="text-sm text-muted-foreground">Workflow</p>
+        <h2 id="workflow" className="mt-1 text-2xl font-bold tracking-tight">
+          How I ship features 3× faster
+          <span className="block text-muted-foreground">without breaking prod.</span>
+        </h2>
+        <p className="mt-3 mb-7 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+          A real replay of how I drive Claude Code through a feature ticket. Spec → plan → implementation → tests → PR — with me in the
+          loop on every architectural decision, not babysitting boilerplate.
+        </p>
+        <ShipReplay />
+        <p className="mt-3 flex flex-wrap items-center gap-x-1.5 text-xs text-muted-foreground">
+          Condensed from the session that built this site&apos;s Ask page.
+          <a
+            href={`${site.github.url}/personal-website/commit/f095934`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-0.5 font-medium text-foreground hover:underline"
+          >
+            See the commit <ArrowUpRight size={12} />
+          </a>
+        </p>
       </section>
 
       <section aria-labelledby="certifications" className="mt-20">

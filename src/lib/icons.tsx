@@ -1,8 +1,8 @@
 import type { LucideIcon } from "lucide-react";
-import { Bot, Hexagon, SquareTerminal, Zap } from "lucide-react";
+import { Bot, CandlestickChart, Hexagon, SquareTerminal, Zap } from "lucide-react";
 import {
   siAntdesign, siApachekafka, siBootstrap, siBun, siClaude, siClerk, siCloudflare, siCloudinary, siDart,
-  siCursor, siDbeaver, siDocker, siDrizzle, siEjs, siElasticsearch, siExpress, siFastapi, siGit,
+  siCursor, siDbeaver, siFirebase, siNumpy, siPandas, siRazorpay, siScikitlearn, siVite, siVitest, siWhatsapp, siZod, siDocker, siDrizzle, siEjs, siElasticsearch, siExpress, siFastapi, siGit,
   siGithub, siGithubactions, siGitlab, siGooglegemini, siHandlebarsdotjs, siHono, siJavascript, siKubernetes, siMobx,
   siMongodb, siMysql, siNestjs, siNextdotjs, siNginx, siNodedotjs, siNotion, siPostgresql, siPostman,
   siPrisma, siPython, siReact, siRedis, siRedux, siRust, siShadcnui, siSocketdotio, siStripe,
@@ -23,10 +23,12 @@ const brands: Record<string, SimpleIcon> = {
   Clerk: siClerk, Cloudflare: siCloudflare, Vercel: siVercel, Nginx: siNginx,
   "GitHub Actions": siGithubactions, GitLab: siGitlab, Notion: siNotion,
   "React Native": siReact, WebRTC: siWebrtc, Handlebars: siHandlebarsdotjs, Dart: siDart,
+  pandas: siPandas, NumPy: siNumpy, "scikit-learn": siScikitlearn, Vite: siVite, Vitest: siVitest, Zod: siZod,
+  Razorpay: siRazorpay, Firebase: siFirebase,
 };
 
 /** Brands Simple Icons doesn't ship (trademark removals) get a neutral glyph instead of a logo. */
-const glyphs: Record<string, LucideIcon> = { ChatGPT: Bot, "Grok Build": SquareTerminal, Groq: Zap, Hygraph: Hexagon };
+const glyphs: Record<string, LucideIcon> = { ChatGPT: Bot, "Grok Build": SquareTerminal, Groq: Zap, Hygraph: Hexagon, "MetaTrader 5": CandlestickChart };
 
 function isDark(hex: string) {
   const n = parseInt(hex, 16);
@@ -70,6 +72,14 @@ export function GithubIcon({ size = 18 }: { size?: number }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" width={size} height={size} fill="currentColor">
       <path d={siGithub.path} />
+    </svg>
+  );
+}
+
+export function WhatsappIcon({ size = 18 }: { size?: number }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" width={size} height={size} fill="currentColor">
+      <path d={siWhatsapp.path} />
     </svg>
   );
 }

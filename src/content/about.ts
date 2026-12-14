@@ -10,8 +10,8 @@ export const about = {
   paragraphs: [
     "I'm a full stack developer and AI engineer with **3+ years of experience** — freelance and personal projects first, then production work at Louvir and NuvemRx — building web applications in the **React and Node.js** ecosystem. Over time I've been pulled further toward the **backend**: databases, distributed systems and performance.",
     "I started out at **Louvir** in December 2024 and joined **NuvemRx** in August 2025, where I build features across the stack, process large datasets, **optimise PostgreSQL queries**, investigate production issues and make the app more reliable.",
-    "Before Louvir I took on **freelance projects** and taught myself full-stack JavaScript one project at a time: a server-rendered e-commerce store, a MERN user management app, a **microservices e-learning platform** on Kafka and Kubernetes, and an AI interview-practice app.",
-    "Lately I'm curious how coding agents like **Claude Code and Cursor** change the way engineers work, and I'm spending time on **system design** and distributed systems.",
+    "Before Louvir I took on **freelance projects** and taught myself full-stack JavaScript one project at a time, up to a **microservices e-learning platform** on Kafka and Kubernetes and an AI interview-practice app. I still build on the side: a **Kerala lottery results app**, an **MT5 gold trading bot**, and a meal booking platform I helped a friend ship.",
+    "Today I build **HIPAA-grade NestJS systems** for healthcare and SaaS. I pair production discipline with **AI-augmented workflows** — Claude Code, Cursor and MCP — to ship features faster than teams 3× my size, and I'm spending time on **system design** and distributed systems.",
   ],
   principles: [
     { title: "Keep learning", body: "Tools come and go. I try to understand what's underneath them." },

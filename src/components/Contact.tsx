@@ -1,11 +1,17 @@
 import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import { site } from "@/content/site";
-import { GithubIcon, LinkedinIcon, XIcon } from "@/lib/icons";
+import { GithubIcon, LinkedinIcon, WhatsappIcon, XIcon } from "@/lib/icons";
 import { ContactForm } from "./ContactForm";
 import { GreenDot, Label } from "./ui";
 
 export function Contact() {
   const rows = [
+    site.whatsapp && {
+      href: site.whatsapp.url,
+      icon: <WhatsappIcon size={16} />,
+      title: "Chat on WhatsApp",
+      sub: `${site.whatsapp.number} · fastest response`,
+    },
     site.email && { href: `mailto:${site.email}`, icon: <Mail size={17} strokeWidth={1.7} />, title: "Email me", sub: site.email },
     { href: site.linkedin, icon: <LinkedinIcon size={17} />, title: "Connect on LinkedIn", sub: "Work and professional connections" },
     site.x

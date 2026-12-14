@@ -1,11 +1,13 @@
 export type Project = {
   slug: string;
   name: string;
-  kind: "Personal project" | "Professional project" | "Client project";
+  kind: "Personal project" | "Professional project" | "Client project" | "Collaborative project";
   status: { label: string; tone: "green" | "amber" | "gray" };
   repo: string | null;
   live: string | null;
   image: string | null; // screenshot in public/images/projects
+  /** true when `image` is an illustration rather than a real screenshot (shows an "Illustration" tag). */
+  mockup?: boolean;
   summary: string;
   stack: string[];
   overview: string[];
@@ -14,6 +16,38 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "bhagyarekha",
+    name: "BhagyaRekha",
+    kind: "Personal project",
+    status: { label: "In development", tone: "amber" },
+    repo: "https://github.com/Rithick574/bhagyarekha",
+    live: null,
+    image: "/images/projects/bhagyarekha.jpg",
+    summary:
+      "A Kerala lottery results web app: check results, scan the barcode on a ticket to check it instantly, browse past draws, and get last-digit predictions for the lower prizes based on a year of previous results.",
+    stack: ["Next.js", "NestJS", "PostgreSQL", "TypeORM", "TypeScript", "Tailwind CSS", "Docker"],
+    overview: [
+      "BhagyaRekha is an independent web app for Kerala lottery results (not an official government service). People can look up results, check a ticket by typing its number or scanning the barcode printed on it, and browse past draws by lottery, date and draw code.",
+      "It also has a prediction feature: it looks at roughly a year of previous results and suggests likely last digits for the lower prize tiers. They're statistical guesses, not guarantees.",
+      "It's a TypeScript monorepo: a Next.js web app and a NestJS API on PostgreSQL, with shared Zod contracts that generate the OpenAPI spec, and tests in Vitest and Playwright.",
+    ],
+    features: [
+      { title: "Scan to check", body: "Point the camera at the barcode on a ticket and it's checked against the published results — no typing." },
+      { title: "Results and history", body: "Latest results, plus every recorded draw filterable by lottery, date range and draw code." },
+      { title: "Last-digit predictions", body: "Analyses about a year of past results to suggest likely last digits for the lower prizes." },
+      { title: "Bilingual and accessible", body: "English and Malayalam, with adjustable text size." },
+      { title: "Admin publishing", body: "Results are imported with a preview, reviewed and published atomically, with corrections and an audit trail." },
+    ],
+    stackTable: [
+      { area: "Web", tech: "Next.js, React, Tailwind CSS" },
+      { area: "API", tech: "NestJS, TypeORM" },
+      { area: "Data", tech: "PostgreSQL" },
+      { area: "Contracts", tech: "Zod, OpenAPI" },
+      { area: "Testing", tech: "Vitest, Playwright, axe" },
+      { area: "Infrastructure", tech: "Docker, pnpm workspaces" },
+    ],
+  },
   {
     slug: "learnwise",
     name: "LearnWise",
@@ -44,6 +78,36 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "xauusd-bot",
+    name: "XAUUSD Forex Bot",
+    kind: "Personal project",
+    status: { label: "On GitHub", tone: "gray" },
+    repo: "https://github.com/Rithick574/XAUUSD-bot-forex",
+    live: null,
+    image: "/images/projects/xauusd-bot.jpg",
+    mockup: true,
+    summary:
+      "An automated gold (XAUUSD) trading bot for MetaTrader 5 with a 58% success rate: EMA crossovers confirmed by an ADX trend filter, ATR-based stops, and a machine-learning filter that skips weak setups.",
+    stack: ["Python", "MetaTrader 5", "pandas", "NumPy", "scikit-learn"],
+    overview: [
+      "A trend-following bot for gold (XAUUSD) that trades through the MetaTrader 5 terminal from Python.",
+      "Entries come from an EMA crossover confirmed by an ADX trend filter. Each trade gets an ATR-based stop-loss and take-profit, and position size is a fixed percentage of the account at risk.",
+      "On top of the rules sits a machine-learning filter: a gradient-boosting model trained on past crossovers scores each new signal and vetoes the ones that look like losers. It never invents trades. The bot is meant to be backtested and run on a demo account first — trading carries real risk.",
+    ],
+    features: [
+      { title: "Trend-following strategy", body: "EMA crossover entries, confirmed by ADX so it stays out of choppy markets." },
+      { title: "Risk management", body: "ATR-based stop and target on every trade, % risk position sizing, one position at a time, early exit on an opposite cross." },
+      { title: "ML signal filter", body: "Gradient boosting scores each crossover; training reports whether the filter actually beats taking every trade." },
+      { title: "Backtesting", body: "Replays historical bars with the same features used live, so there's no train/serve skew." },
+    ],
+    stackTable: [
+      { area: "Language", tech: "Python" },
+      { area: "Trading", tech: "MetaTrader 5 (Python API)" },
+      { area: "Data", tech: "pandas, NumPy" },
+      { area: "Machine learning", tech: "scikit-learn (gradient boosting), joblib" },
+    ],
+  },
+  {
     slug: "nalkera",
     name: "Nalkera Foodco",
     kind: "Client project",
@@ -70,6 +134,36 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "monis-foods",
+    name: "Monis Foods",
+    kind: "Collaborative project",
+    status: { label: "Live", tone: "green" },
+    repo: "https://github.com/Rithick574/Monisfoods_frontend",
+    live: "https://monis-food.vercel.app/",
+    image: "/images/projects/monis-foods.jpg",
+    mockup: true,
+    summary:
+      "A meal booking app for a Chennai restaurant that supplies breakfast and lunch to hostels and PGs. A friend's project that I helped build.",
+    stack: ["React", "Node.js", "Express", "MongoDB", "Redux", "Tailwind CSS", "Razorpay", "Firebase", "Cloudinary"],
+    overview: [
+      "Monis Foods is a food ordering and meal booking website for a Chennai-based restaurant owner who supplies meals to hostels and PGs. It's my friend's project; I helped build it.",
+      "The frontend is React (Vite) with Redux Toolkit and Tailwind CSS. The backend is a Node.js and Express API on MongoDB, with Razorpay for payments.",
+    ],
+    features: [
+      { title: "Meal booking", body: "Customers book breakfast, lunch and other meals for delivery to their hostel or PG." },
+      { title: "Online payments", body: "Payments through Razorpay." },
+      { title: "Sign-in", body: "Google sign-in and phone OTP verification." },
+      { title: "Emails and PDFs", body: "Emails sent with Nodemailer and PDFs generated with PDFKit." },
+    ],
+    stackTable: [
+      { area: "Frontend", tech: "React (Vite), Redux Toolkit, Tailwind CSS" },
+      { area: "Backend", tech: "Node.js, Express, JWT" },
+      { area: "Data", tech: "MongoDB (Mongoose)" },
+      { area: "Services", tech: "Razorpay, Firebase, Cloudinary, Nodemailer" },
+      { area: "Hosting", tech: "Vercel" },
+    ],
+  },
+  {
     slug: "ai-mock-interview",
     name: "AI Mock Interview",
     kind: "Personal project",
@@ -77,6 +171,7 @@ export const projects: Project[] = [
     repo: "https://github.com/Rithick574/AI-Mock-Interview-App-with-Next-JS",
     live: "https://ai-mock-interview.vercel.app/",
     image: "/images/projects/ai-mock-interview.jpg",
+    mockup: true,
     summary:
       "A Next.js app for practising interviews: answer on camera, speak your answers, and get AI feedback on each one from the Gemini API.",
     stack: ["Next.js", "React", "Gemini", "Clerk", "PostgreSQL", "Drizzle", "Tailwind CSS", "shadcn/ui"],
@@ -96,55 +191,6 @@ export const projects: Project[] = [
       { area: "Auth", tech: "Clerk" },
       { area: "Data", tech: "PostgreSQL (Neon), Drizzle ORM" },
       { area: "Hosting", tech: "Vercel" },
-    ],
-  },
-  {
-    slug: "user-management",
-    name: "User Management",
-    kind: "Personal project",
-    status: { label: "On GitHub", tone: "gray" },
-    repo: "https://github.com/Rithick574/user_management_mern_reduxjs-toolkit",
-    live: null,
-    image: null,
-    summary: "A MERN user management app with JWT authentication and Redux Toolkit for state, structured as a monolithic MVC app.",
-    stack: ["React", "Redux", "Node.js", "Express", "MongoDB", "Tailwind CSS"],
-    overview: [
-      "A user management app built on the MERN stack, structured as a monolithic MVC application.",
-      "Authentication uses JWT, and client state is managed with Redux Toolkit.",
-    ],
-    features: [
-      { title: "JWT authentication", body: "Token-based sign-in and protected routes." },
-      { title: "State with Redux Toolkit", body: "Client state managed with Redux Toolkit slices." },
-      { title: "MVC structure", body: "A single Express app organised into models, views and controllers." },
-    ],
-    stackTable: [
-      { area: "Frontend", tech: "React, Redux Toolkit, Tailwind CSS" },
-      { area: "Backend", tech: "Node.js, Express, JWT" },
-      { area: "Data", tech: "MongoDB" },
-    ],
-  },
-  {
-    slug: "e-commerce",
-    name: "E-commerce Store",
-    kind: "Personal project",
-    status: { label: "On GitHub", tone: "gray" },
-    repo: "https://github.com/Rithick574/E-commerce",
-    live: null,
-    image: null,
-    summary: "A smartphone store built as a monolithic MVC app, with server-rendered EJS views.",
-    stack: ["Node.js", "Express", "MongoDB", "EJS"],
-    overview: [
-      "An online smartphone store built as a monolithic MVC app.",
-      "Pages are rendered on the server with EJS templates.",
-    ],
-    features: [
-      { title: "Server-rendered views", body: "EJS templates rendered by Express." },
-      { title: "MVC structure", body: "Models, views and controllers in a single Node.js app." },
-    ],
-    stackTable: [
-      { area: "Backend", tech: "Node.js, Express" },
-      { area: "Views", tech: "EJS" },
-      { area: "Data", tech: "MongoDB" },
     ],
   },
 ];

@@ -50,7 +50,6 @@ All personal content is in `src/content/`. Components only read from there, and 
 - **Freelance:** add the start date, and some projects if you can share them, in `experience.ts`.
 - **Education:** add the college names and years in `education.ts`.
 - **Project screenshots:** set `image` for each project in `projects.ts`.
-- **Deployed URL:** set `site.url`.
 
 ### Visitor counter
 

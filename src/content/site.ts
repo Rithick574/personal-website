@@ -10,12 +10,14 @@ export const site = {
   roles: ["Software Engineer", "AI Engineer", "Full Stack Developer"],
   location: "Kerala, India",
   timeZone: "Asia/Kolkata",
-  url: null as string | null, // TODO(Rithick): production URL once deployed
+  url: "https://rithick.online" as string | null,
 
-  bio: "AI Engineer and Full Stack Developer with 3+ years of experience across freelance work, personal projects and production teams, building web applications with React, Node.js and PostgreSQL. I enjoy the hard backend problems — processing large files, tuning slow queries, keeping data clean and chasing down production issues until they make sense.",
+  bio: "AI Engineer and Full Stack Developer with 3+ years of experience, building HIPAA-grade NestJS systems for healthcare and SaaS. I pair production discipline with AI-augmented workflows (Claude Code, Cursor, MCP) to ship features faster than teams 3× my size.",
 
   /** Contact email: the "Send a Message" form delivers here. */
   email: "rithick.online@gmail.com" as string | null,
+  /** WhatsApp — the fastest way to reach me. `url` is a wa.me link (country code, no + or spaces). */
+  whatsapp: { number: "+91 95395 90441", url: "https://wa.me/919539590441" } as null | { number: string; url: string },
   /** TODO(Rithick): put your PDF at public/resume.pdf and set "/resume.pdf". */
   resumePdf: null as string | null,
 
