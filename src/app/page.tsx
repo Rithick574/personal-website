@@ -1,12 +1,15 @@
 import Link from "next/link";
 import { ArrowRight, Calendar, PenLine } from "lucide-react";
+import { Certifications } from "@/components/Certifications";
 import { Contact } from "@/components/Contact";
 import { ExperienceAccordion } from "@/components/ExperienceItem";
 import { GithubActivity } from "@/components/GithubActivity";
 import { Hero } from "@/components/Hero";
 import { ProjectCard } from "@/components/ProjectCard";
+import { QuoteCard } from "@/components/QuoteCard";
 import { Container, Label, SectionHeading, ShowAll, TechChip } from "@/components/ui";
 import { posts } from "@/content/blog";
+import { certifications } from "@/content/certifications";
 import { experiences } from "@/content/experience";
 import { projects } from "@/content/projects";
 import { techStack } from "@/content/stack";
@@ -25,6 +28,11 @@ export default function HomePage() {
           ))}
         </div>
         <ShowAll href="/work">Show all work experiences</ShowAll>
+      </section>
+
+      <section aria-labelledby="certifications" className="mt-20">
+        <SectionHeading id="certifications" eyebrow="Licenses & certifications" title="Certifications" />
+        <Certifications items={certifications} />
       </section>
 
       <section aria-labelledby="projects" className="mt-20">
@@ -92,6 +100,7 @@ export default function HomePage() {
       </section>
 
       <Contact />
+      <QuoteCard />
     </Container>
   );
 }

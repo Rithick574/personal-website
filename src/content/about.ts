@@ -9,7 +9,7 @@ export const about = {
   focus: "Backend · Databases · Performance",
   paragraphs: [
     "I'm a full stack developer with **2+ years of experience** building web applications in the **React and Node.js** ecosystem. Over time I've been pulled further toward the **backend**: databases, distributed systems and performance.",
-    "At **NuvemRx** I contribute to the Louvir platform — building features, processing large datasets, **optimising PostgreSQL queries**, investigating production issues and making the app more reliable.",
+    "I started out at **Louvir** in December 2024 and joined **NuvemRx** in August 2025, where I build features across the stack, process large datasets, **optimise PostgreSQL queries**, investigate production issues and make the app more reliable.",
     "I taught myself full-stack JavaScript one project at a time: a server-rendered e-commerce store, a MERN user management app, a **microservices e-learning platform** on Kafka and Kubernetes, and an AI interview-practice app.",
     "Lately I'm curious how coding agents like **Claude Code and Cursor** change the way engineers work, and I'm spending time on **system design** and distributed systems.",
   ],

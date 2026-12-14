@@ -47,31 +47,68 @@ export function LocalClock() {
 }
 
 /* ---------------------------------------------------- avatar + click me */
+/** Placeholder shown until the visitor clicks: a hooded figure peeking at the "click me!" note. */
+function DummyAvatar() {
+  return (
+    <svg viewBox="0 0 100 100" className="size-full text-muted-foreground" aria-hidden="true">
+      <rect width="100" height="100" fill="var(--muted)" />
+      <path d="M27 60C23 30 37 17 50 17s27 13 23 43Z" fill="currentColor" opacity=".45" />
+      <path d="M8 106c2-27 19-40 42-40s40 13 42 40Z" fill="currentColor" opacity=".45" />
+      <circle cx="50" cy="45" r="15.5" fill="var(--background)" />
+      <circle cx="55" cy="44" r="2" fill="currentColor" />
+      <circle cx="63" cy="44" r="2" fill="currentColor" />
+      <path d="M55 52q4 2.5 7.5 0" stroke="currentColor" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+      <path d="M44 70v12M56 70v12" stroke="var(--background)" strokeWidth="1.6" strokeLinecap="round" opacity=".7" />
+    </svg>
+  );
+}
+
+const WIGGLE: Keyframe[] = [
+  { transform: "rotate(0)" }, { transform: "rotate(-8deg)" }, { transform: "rotate(7deg)" },
+  { transform: "rotate(-4deg)" }, { transform: "rotate(0)" },
+];
+
 export function Avatar() {
-  const [hi, setHi] = useState(0);
+  const [found, setFound] = useState(false);
+  const ref = useRef<HTMLSpanElement>(null);
+  const photo = site.avatar;
+
+  const onClick = () => {
+    if (photo) setFound(true);
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      ref.current?.animate(WIGGLE, { duration: 600, easing: "ease-in-out" });
+    }
+  };
+
+  const face = "absolute inset-0 transition-[transform,opacity] duration-300 ease-out";
   return (
     <div className="relative -mt-12 flex items-end gap-3 sm:-mt-14">
       <button
         type="button"
-        onClick={() => setHi((n) => n + 1)}
-        aria-label="Say hi"
-        className="relative size-24 shrink-0 cursor-pointer overflow-hidden rounded-full border-4 border-background bg-muted sm:size-[104px]"
+        onClick={onClick}
+        aria-label={found ? "Say hi" : "Reveal photo"}
+        className="relative size-24 shrink-0 cursor-pointer overflow-hidden rounded-full border-4 border-background bg-muted [perspective:500px] sm:size-[104px]"
       >
-        <span key={hi} className={`flex size-full items-center justify-center ${hi ? "animate-wiggle" : ""}`}>
-          {site.avatar ? (
+        <span ref={ref} className="relative block size-full">
+          <span className={`${face} ${found ? "[transform:rotateY(90deg)] opacity-0" : ""}`}>
+            <DummyAvatar />
+          </span>
+          {photo && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={site.avatar.src} alt={site.avatar.alt} className="size-full object-cover" />
-          ) : (
-            <span className="font-mono text-2xl font-bold text-muted-foreground">RP</span>
+            <img
+              src={photo.src}
+              alt={found ? photo.alt : ""}
+              className={`${face} size-full object-cover ${found ? "opacity-100 delay-200" : "[transform:rotateY(-90deg)] opacity-0"}`}
+            />
           )}
         </span>
       </button>
-      <span aria-hidden="true" className="mb-3 flex items-center gap-1 text-muted-foreground">
-        <svg width="40" height="22" viewBox="0 0 40 22" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round">
+      <span aria-live="polite" className="mb-3 flex items-center gap-1 text-muted-foreground">
+        <svg aria-hidden="true" width="40" height="22" viewBox="0 0 40 22" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round">
           <path d="M38 17C30 6 18 3 6 9" />
           <path d="M10 4 5.5 9.5 12 12" />
         </svg>
-        <span className="font-hand -rotate-6 whitespace-nowrap text-lg">{hi ? "hey there!" : "click me!"}</span>
+        <span className="font-hand -rotate-6 whitespace-nowrap text-lg">{found ? "you found me :)" : "click me!"}</span>
       </span>
     </div>
   );

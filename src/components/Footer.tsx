@@ -2,14 +2,26 @@ import Link from "next/link";
 import { Coffee, Heart, Home, Music } from "lucide-react";
 import { site } from "@/content/site";
 import { GithubIcon, LinkedinIcon, XIcon } from "@/lib/icons";
+import { PeekCat } from "./PeekCat";
 
 const btn = "flex size-8 items-center justify-center rounded-md border bg-background text-muted-foreground hover:text-foreground";
 
 export function Footer() {
   return (
-    <footer className="mt-24 border-t">
-      <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-between gap-4 px-6 py-6">
+    <footer className="mt-28 border-t">
+      <div className="relative mx-auto flex w-full max-w-3xl flex-wrap items-end justify-between gap-4 px-6 py-6">
+        <PeekCat />
         <div className="font-mono text-xs leading-relaxed text-muted-foreground">
+          {site.signature && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={site.signature}
+              alt={`${site.name}'s signature`}
+              width={269}
+              height={216}
+              className="mb-2 h-14 w-auto opacity-80 dark:invert"
+            />
+          )}
           <p>© 2026 {site.name}</p>
           <p className="flex items-center gap-1">
             Built with love <Heart size={11} />, music <Music size={11} /> &amp; coffee <Coffee size={11} />

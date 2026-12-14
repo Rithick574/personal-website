@@ -4,11 +4,17 @@ Built with Next.js 16 (App Router), React 19, Tailwind CSS v4 and TypeScript. It
 
 The layout and style follow [abhishekpp.site](https://www.abhishekpp.site/):
 - grid background with light and dark themes
-- banner, avatar and live local clock
+- an animated cover (an original Kerala backwaters night scene, with play/pause)
+- a placeholder avatar that flips to the real photo when clicked ("you found me :)")
+- a navbar name that scrambles through look-alike spellings on hover
+- a live local clock
 - music player
 - GitHub contribution heatmap
 - experience accordion, project cards and tech stack
 - ⌘K command palette
+- certifications
+- rotating quotes with a visitor counter
+- a signature and a peeking cat in the footer
 - the oneko cat that chases your cursor
 
 ## Run it
@@ -32,17 +38,26 @@ All personal content is in `src/content/`. Components only read from there, and 
 | `about.ts` | About page text, principles and "off the clock" |
 | `stack.ts` | Tech stack grid on the home page |
 | `blog.ts` | Blog posts. The Blog section stays hidden until there is at least one post |
+| `certifications.ts` | Licenses and certifications |
+| `quotes.ts` | Quotes that rotate in the card at the bottom of the home page |
 
 ### Still to fill in (`TODO(Rithick)` in the code)
 
-- **Banner and avatar:** add the files to `public/images/` and set `site.banner` / `site.avatar`. A banner can be an image or a video.
+- **Cover (optional):** the animated scene in `CoverArt.tsx` is the default. To use your own image or video instead, add it to `public/images/` and set `site.banner`.
 - **Music:** add audio files to `public/music/` and add `{ title, artist, src }` entries to `site.playlist`.
 - **Email:** set `site.email` to show the email links and the palette action.
 - **Resume:** add `public/resume.pdf` and set `site.resumePdf: "/resume.pdf"`.
-- **Experience:** confirm the exact NuvemRx title and start date in `experience.ts`.
+- **Louvir:** add what you worked on in `experience.ts`. LinkedIn only lists its skills.
 - **Project screenshots:** set `image` for each project in `projects.ts`.
 - **X/Twitter:** set `site.x` if you want it shown.
 - **Deployed URL:** set `site.url`.
+
+### Visitor counter
+
+The counter uses [abacus](https://abacus.jasoncameron.dev), which is free and needs no account. It is set in `site.visitorCounter`:
+- Each browser is counted once and remembers its number.
+- `localhost` only reads the count and never adds to it.
+- If the service is down, the counter is hidden.
 
 ### Contact form (optional)
 

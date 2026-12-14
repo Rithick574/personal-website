@@ -20,9 +20,12 @@ export const site = {
   /** Status shown with a green dot (About page, contact card). */
   status: "Building at NuvemRx",
 
-  /** TODO(Rithick): send images → put them in public/images and set paths. */
+  /** Cover. null = the built-in animated Kerala night scene (CoverArt). Set an image/video in public/images to replace it. */
   banner: null as null | { type: "image" | "video"; src: string; alt: string },
-  avatar: null as null | { src: string; alt: string },
+  /** Shown when a visitor clicks the placeholder avatar ("you found me :)"). */
+  avatar: { src: "/images/avatar.jpg", alt: "Rithick Parangen" } as null | { src: string; alt: string },
+  /** Signature in the footer (dark strokes on transparent; inverted in dark mode). */
+  signature: "/images/signature.png" as string | null,
 
   /** TODO(Rithick): favourite tracks. Put audio files in public/music, e.g. { title, artist, src: "/music/song.mp3" }. */
   playlist: [] as { title: string; artist: string; src: string }[],
@@ -36,6 +39,9 @@ export const site = {
 
   /** Guestbook via giscus (GitHub Discussions). Fill from https://giscus.app once a repo is set up. */
   giscus: null as null | { repo: string; repoId: string; category: string; categoryId: string },
+
+  /** Visitor counter (abacus.jasoncameron.dev, free, no account). Each browser is counted once; localhost is never counted. null hides it. */
+  visitorCounter: { namespace: "rp-portfolio-site", key: "visits" } as null | { namespace: string; key: string },
 };
 
 export const nav = [

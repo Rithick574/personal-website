@@ -2,7 +2,7 @@ export type Experience = {
   slug: string;
   company: string;
   monogram: string;
-  logo: string | null; // TODO: public/images/... when available
+  logo: string | null;
   url: string | null;
   role: string;
   period: string;
@@ -18,21 +18,21 @@ export const experiences: Experience[] = [
     slug: "nuvemrx",
     company: "NuvemRx",
     monogram: "N",
-    logo: null,
+    logo: "/images/logos/nuvemrx.png",
     url: null,
-    role: "Full Stack Developer", // TODO(Rithick): confirm exact job title
-    period: "Present", // TODO(Rithick): e.g. "March 2024 – Present"
-    location: "Kerala, India",
+    role: "Jr. Full Stack Developer",
+    period: "Aug 2025 – Present",
+    location: "Remote · Full-time",
     current: true,
     points: [
-      "Work across the stack on the Louvir platform, building frontend and backend features end to end.",
+      "Work across the stack on a healthcare platform, building frontend and backend features end to end with React and NestJS.",
       "Process large Excel uploads with Node.js streams and a Piscina worker pool, with job recovery and resource cleanup when a worker fails.",
       "Optimise PostgreSQL queries and indexes, reading query plans first to find the real bottleneck.",
       "Build healthcare data integrations and reporting, with integrity checks and deduplication on submission data.",
       "Investigate Azure production issues and upload performance, and ship app-side fixes for false monitoring alerts on Azure Container Apps.",
       "Review pull requests and work with QA from development through testing.",
     ],
-    stack: ["JavaScript", "React", "Node.js", "Express", "PostgreSQL", "Azure", "Docker", "Git", "GitHub", "DBeaver", "Postman"],
+    stack: ["JavaScript", "React", "NestJS", "Node.js", "Express", "PostgreSQL", "Azure", "Docker", "Git", "GitHub", "DBeaver", "Postman"],
     highlights: [
       {
         title: "Streaming large Excel files through a worker pool",
@@ -59,5 +59,22 @@ export const experiences: Experience[] = [
         approach: "Integrity checks and deduplication before data goes out, alongside work on healthcare data integrations and reporting.",
       },
     ],
+  },
+  {
+    slug: "louvir",
+    company: "Louvir",
+    monogram: "L",
+    logo: "/images/logos/louvir.png",
+    url: null,
+    role: "Jr. Full Stack Developer",
+    period: "Dec 2024 – Aug 2025",
+    location: "Remote · Full-time",
+    current: false,
+    // TODO(Rithick): add what you worked on here — LinkedIn only lists the skills (AWS, PostgreSQL +4).
+    points: [
+      "Joined as a junior full stack developer, building features across the frontend and backend.",
+      "Worked with PostgreSQL and services on AWS.",
+    ],
+    stack: ["JavaScript", "React", "Node.js", "PostgreSQL", "AWS"],
   },
 ];

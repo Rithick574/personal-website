@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, BadgeCheck, FileText, Mail, MessageCircle } from "lucide-react";
 import { site } from "@/content/site";
 import { GithubIcon, LinkedinIcon, XIcon } from "@/lib/icons";
+import { CoverArt } from "./CoverArt";
 import { Avatar, LocalClock, MusicPlayer, SantaHat } from "./HeroClient";
 import { PaletteButton } from "./PaletteButton";
 
@@ -19,12 +20,7 @@ export function Hero() {
         {site.banner?.type === "video" && (
           <video src={site.banner.src} autoPlay muted loop playsInline className="size-full object-cover" aria-label={site.banner.alt} />
         )}
-        {!site.banner && (
-          <div
-            aria-hidden="true"
-            className="size-full bg-[repeating-linear-gradient(135deg,transparent_0_14px,var(--border)_14px_15px)]"
-          />
-        )}
+        {!site.banner && <CoverArt />}
       </div>
 
       <div className="flex items-start justify-between gap-4">

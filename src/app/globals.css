@@ -105,6 +105,32 @@
   box-shadow: 0 6px 16px rgb(0 0 0 / 0.35);
 }
 
+/* ---------- cover scene (CoverArt) ---------- */
+.cover-scene .tw { animation: cv-twinkle 3.4s ease-in-out infinite; }
+.cover-scene .shim { animation: cv-shimmer 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.cover-scene .flk { animation: cv-flicker 5s ease-in-out infinite; }
+.cover-scene .glow { animation: cv-glow 4s ease-in-out infinite; }
+.cover-scene .bob { animation: cv-bob 4.5s ease-in-out infinite; }
+.cover-scene .fly { animation: cv-fly 5s ease-in-out infinite; transform-box: fill-box; }
+.cover-scene .shoot { animation: cv-shoot 11s linear infinite; opacity: 0; }
+.cover-scene[data-paused="true"] * { animation-play-state: paused; }
+@keyframes cv-twinkle { 0%, 100% { opacity: .9; } 50% { opacity: .2; } }
+@keyframes cv-shimmer { 0%, 100% { transform: scaleX(1); opacity: .6; } 50% { transform: scaleX(.55); opacity: .2; } }
+@keyframes cv-flicker { 0%, 100% { opacity: 1; } 45% { opacity: .8; } 50% { opacity: .95; } 70% { opacity: .85; } }
+@keyframes cv-glow { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+@keyframes cv-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(1.3px); } }
+@keyframes cv-fly { 0%, 100% { transform: translate(0, 0); opacity: .15; } 50% { transform: translate(5px, -7px); opacity: 1; } }
+@keyframes cv-shoot {
+  0% { transform: translate(0, 0); opacity: 0; }
+  1% { opacity: 1; }
+  7% { transform: translate(-170px, 62px); opacity: 0; }
+  100% { transform: translate(-170px, 62px); opacity: 0; }
+}
+
+/* ---------- footer cat (PeekCat): blink by dropping the lids ---------- */
+.peek-cat-lids rect { transform-box: fill-box; transform-origin: top; transform: scaleY(0); animation: cat-blink 5s infinite; }
+@keyframes cat-blink { 0%, 92%, 100% { transform: scaleY(0); } 95% { transform: scaleY(1); } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }

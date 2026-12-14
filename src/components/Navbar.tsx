@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Moon, Search, Sun } from "lucide-react";
 import { moreNav, nav, site } from "@/content/site";
 import { openPalette } from "./CommandPalette";
+import { NameScramble } from "./NameScramble";
 import { toggleTheme } from "./theme";
 
 export function Navbar() {
@@ -31,9 +32,7 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex h-14 w-full max-w-3xl items-center justify-between gap-3 px-6">
-        <Link href="/" className="font-mono text-lg font-bold tracking-tight">
-          {site.shortName}
-        </Link>
+        <NameScramble short={site.shortName} full={site.name} className="font-mono text-lg font-bold tracking-tight" />
         <nav aria-label="Main" className="flex items-center gap-1 text-sm sm:gap-2">
           {nav.map((item) => (
             <Link
