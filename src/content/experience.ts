@@ -1,56 +1,63 @@
-// `null` = placeholder still to fill in (shown muted on the page).
-export const nuvemrx = {
-  company: "NuvemRx",
-  /** TODO(Rithick): job title. */
-  title: null as string | null,
-  /** TODO(Rithick): start date, e.g. "Mar 2024". */
-  start: null as string | null,
-  product: "Louvir platform",
-  summary:
-    "I work across the stack on Louvir: features on the frontend and backend, plus the data processing and production work that keeps the platform reliable.",
-  groups: [
-    {
-      title: "Backend & data",
-      items: [
-        "Large Excel file processing with streams and Piscina workers",
-        "Worker failure recovery and resource cleanup",
-        "PostgreSQL query optimisation and indexing",
-        "Healthcare data integrations and reporting",
-        "Submission data integrity and deduplication",
-      ],
-    },
-    {
-      title: "Reliability & infra",
-      items: [
-        "Azure infrastructure and production issue investigations",
-        "Upload performance investigations",
-        "App-side fixes for false monitoring alerts on Azure Container Apps",
-      ],
-    },
-    {
-      title: "Product & team",
-      items: [
-        "Frontend and backend feature development",
-        "Pull request reviews",
-        "Working with QA from development through testing",
-      ],
-    },
-  ],
+export type Experience = {
+  slug: string;
+  company: string;
+  monogram: string;
+  logo: string | null; // TODO: public/images/... when available
+  url: string | null;
+  role: string;
+  period: string;
+  location: string;
+  current: boolean;
+  points: string[];
+  stack: string[];
+  highlights?: { title: string; problem: string; approach: string }[];
 };
 
-export const learning = {
-  title: "Learning by building",
-  /** TODO(Rithick): years for this period. */
-  from: null as string | null,
-  to: null as string | null,
-  summary:
-    "I taught myself full-stack JavaScript one project at a time — a server-rendered e-commerce store, a MERN user management app, a microservices e-learning platform and an AI interview app.",
-};
-
-/** TODO(Rithick): fill all four. */
-export const education = {
-  degree: null as string | null, // e.g. "B.Tech in Computer Science"
-  institution: null as string | null,
-  place: null as string | null,
-  year: null as string | null,
-};
+export const experiences: Experience[] = [
+  {
+    slug: "nuvemrx",
+    company: "NuvemRx",
+    monogram: "N",
+    logo: null,
+    url: null,
+    role: "Full Stack Developer", // TODO(Rithick): confirm exact job title
+    period: "Present", // TODO(Rithick): e.g. "March 2024 – Present"
+    location: "Kerala, India",
+    current: true,
+    points: [
+      "Work across the stack on the Louvir platform, building frontend and backend features end to end.",
+      "Process large Excel uploads with Node.js streams and a Piscina worker pool, with job recovery and resource cleanup when a worker fails.",
+      "Optimise PostgreSQL queries and indexes, reading query plans first to find the real bottleneck.",
+      "Build healthcare data integrations and reporting, with integrity checks and deduplication on submission data.",
+      "Investigate Azure production issues and upload performance, and ship app-side fixes for false monitoring alerts on Azure Container Apps.",
+      "Review pull requests and work with QA from development through testing.",
+    ],
+    stack: ["JavaScript", "React", "Node.js", "Express", "PostgreSQL", "Azure", "Docker", "Git", "GitHub", "DBeaver", "Postman"],
+    highlights: [
+      {
+        title: "Streaming large Excel files through a worker pool",
+        problem:
+          "Large spreadsheet uploads had to be processed without blocking the Node.js event loop or holding whole workbooks in memory.",
+        approach:
+          "Stream rows instead of loading the file, and run the heavy parsing in a Piscina worker pool. Recover jobs when a worker fails mid-file, and clean up temp files and handles so nothing leaks.",
+      },
+      {
+        title: "False alerts from idle containers",
+        problem:
+          "An external uptime monitor kept flagging healthy services as slow or down, across a large fleet on Azure Container Apps.",
+        approach:
+          "Idle containers get CPU-throttled, and infrequent polls kept landing on the slow first request. The monitor couldn't change, so the fixes lived in the app: keepalive timers with setInterval + .unref(), liveness probes, /health registered first, and lazy init moved to startup.",
+      },
+      {
+        title: "Tuning PostgreSQL queries and indexes",
+        problem: "Queries that slowed down as the data grew.",
+        approach: "Read the query plans to find the real bottleneck, then optimised the slow queries and added targeted indexes.",
+      },
+      {
+        title: "Keeping healthcare submission data clean",
+        problem: "Healthcare data submissions have to be accurate — duplicate or inconsistent records can't slip through.",
+        approach: "Integrity checks and deduplication before data goes out, alongside work on healthcare data integrations and reporting.",
+      },
+    ],
+  },
+];

@@ -1,128 +1,134 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { interests, principles } from "@/content/about";
-import { education } from "@/content/experience";
+import { Mail } from "lucide-react";
+import { BackLink, Container, GreenDot, Rich } from "@/components/ui";
+import { about } from "@/content/about";
 import { site } from "@/content/site";
-import { ContactLinks } from "@/components/ContactLinks";
-import { Eyebrow } from "@/components/ui";
+import { GithubIcon, LinkedinIcon, XIcon } from "@/lib/icons";
 
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "Full stack developer in Kerala, India, with 2+ years in the React and Node.js ecosystem.",
+export const metadata: Metadata = { title: "About" };
+
+const tagTone: Record<string, string> = {
+  sky: "border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-900 dark:bg-sky-950/50 dark:text-sky-300",
+  emerald: "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-300",
+  amber: "border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-900 dark:bg-amber-950/50 dark:text-amber-300",
+  violet: "border-violet-200 bg-violet-50 text-violet-700 dark:border-violet-900 dark:bg-violet-950/50 dark:text-violet-300",
 };
 
-function PillList({ items }: { items: string[] }) {
+/** "~word~" → handwritten underline (Off the clock). */
+function Hand({ text }: { text: string }) {
   return (
-    <ul className="flex flex-wrap gap-2 text-[15px]">
-      {items.map((item) => (
-        <li key={item} className="rounded-full border border-line-strong px-3.5 py-2">
-          {item}
-        </li>
-      ))}
-    </ul>
+    <>
+      {text.split("~").map((part, i) =>
+        i % 2 ? (
+          <span key={i} className="font-hand text-xl text-foreground underline decoration-1 underline-offset-4">
+            {part}
+          </span>
+        ) : (
+          part
+        ),
+      )}
+    </>
   );
 }
 
+const iconBtn = "flex size-9 items-center justify-center rounded-md border bg-background text-muted-foreground hover:text-foreground";
+
 export default function AboutPage() {
   return (
-    <>
-      <section className="flex flex-wrap items-start gap-14 py-14 sm:py-[72px]">
-        <div className="flex min-w-0 flex-[1.5_1_520px] flex-col gap-[22px]">
-          <Eyebrow>{"// about"}</Eyebrow>
-          <h1 className="text-[40px] leading-[1.08] font-bold tracking-[-0.025em] sm:text-[52px]">
-            Hey, I&apos;m {site.name}.
-          </h1>
-          <p className="text-lg leading-[1.65] text-ink-2 sm:text-[19px]">
-            I&apos;m a full stack developer in {site.location}, with {site.experience} of building web
-            applications in the React and Node.js ecosystem.
-          </p>
-          <p className="text-[17px] leading-[1.7] text-ink-3">
-            At {site.company} I contribute to the {site.product} platform — building features,
-            processing large datasets, optimising PostgreSQL queries, investigating production issues
-            and making the app more reliable. Over time I&apos;ve been pulled further toward the
-            backend: databases, distributed systems and performance.
-          </p>
-          <p className="text-[17px] leading-[1.7] text-ink-3">
-            Outside work I&apos;ve built e-commerce, user management, e-learning and AI-powered apps.
-            Lately I&apos;m curious how coding agents like Claude Code and Cursor change the way
-            engineers work.
-          </p>
+    <Container className="max-w-[720px] pt-10">
+      <BackLink href="/" label="Back home" />
+      <h1 className="mt-6 text-3xl font-bold tracking-tight">{about.heading}</h1>
+      <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+        I&apos;m {site.name} — a <span className="font-semibold text-emerald-600 dark:text-emerald-400">full stack developer</span> who
+        leans <span className="font-semibold text-emerald-600 dark:text-emerald-400">backend</span>, from {site.location}.
+      </p>
+
+      <ul className="mt-6 flex flex-wrap gap-2">
+        {about.tags.map((t) => (
+          <li key={t.label} className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${tagTone[t.tone]}`}>
+            {t.label}
+          </li>
+        ))}
+      </ul>
+
+      <dl className="mt-8 grid grid-cols-1 gap-5 border-t pt-6 text-sm sm:grid-cols-3">
+        <div>
+          <dt className="text-xs tracking-wide text-muted-foreground uppercase">Location</dt>
+          <dd className="mt-1">{site.location}</dd>
         </div>
-        <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-3">
-          {site.photoUrl ? (
-            <Image
-              src={site.photoUrl}
-              alt={`Photo of ${site.name}`}
-              width={640}
-              height={800}
-              priority
-              className="aspect-[4/5] w-full rounded-[14px] border border-line object-cover"
-            />
-          ) : (
-            <div
-              role="img"
-              aria-label="Photo placeholder"
-              className="flex aspect-[4/5] items-center justify-center rounded-[14px] border border-dashed border-line-strong bg-surface font-mono text-sm text-muted"
-            >
-              [YOUR PHOTO]
-            </div>
-          )}
-          <p className="font-mono text-[13px] text-muted">
-            {site.location} · {site.timezone}
-          </p>
+        <div>
+          <dt className="text-xs tracking-wide text-muted-foreground uppercase">Status</dt>
+          <dd className="mt-1 flex items-center gap-2">
+            <GreenDot />
+            {site.status}
+          </dd>
+        </div>
+        <div>
+          <dt className="text-xs tracking-wide text-muted-foreground uppercase">Focus</dt>
+          <dd className="mt-1">{about.focus}</dd>
+        </div>
+      </dl>
+
+      <section className="mt-14">
+        <h2 className="text-xl font-bold tracking-tight">About me</h2>
+        <div className="mt-5 flex flex-col gap-4 leading-relaxed text-muted-foreground">
+          {about.paragraphs.map((p) => (
+            <p key={p}>
+              <Rich text={p} />
+            </p>
+          ))}
         </div>
       </section>
 
-      <section aria-labelledby="how-i-work" className="border-t border-line py-16">
-        <Eyebrow className="mb-2.5">{"// how I work"}</Eyebrow>
-        <h2 id="how-i-work" className="mb-8 text-[30px] font-bold tracking-[-0.02em] sm:text-4xl">
-          Learn, question, improve
-        </h2>
-        <div className="flex flex-wrap gap-4">
-          {principles.map((p) => (
-            <div
-              key={p.n}
-              className="flex min-w-0 flex-[1_1_300px] flex-col gap-2.5 rounded-xl border border-line bg-surface p-6"
-            >
-              <span className="font-mono text-[13px] text-accent">{p.n}</span>
-              <h3 className="text-[19px] font-semibold">{p.title}</h3>
-              <p className="text-[15px] leading-[1.6] text-ink-3">{p.body}</p>
+      <section className="mt-14">
+        <h2 className="text-xl font-bold tracking-tight">Principles</h2>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          {about.principles.map((p, i) => (
+            <div key={p.title} className="rounded-xl border bg-background p-4">
+              <h3 className="font-semibold">
+                {String(i + 1).padStart(2, "0")}. {p.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.body}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section aria-label="Interests" className="flex flex-wrap gap-x-14 gap-y-8 border-t border-line py-16">
-        <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-[18px]">
-          <Eyebrow>{"// at the keyboard"}</Eyebrow>
-          <PillList items={interests.keyboard} />
-        </div>
-        <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-[18px]">
-          <Eyebrow>{"// away from it"}</Eyebrow>
-          <PillList items={interests.away} />
+      <section className="mt-14">
+        <h2 className="text-xl font-bold tracking-tight">Off the clock</h2>
+        <div className="mt-5 flex flex-col gap-4 leading-relaxed text-muted-foreground">
+          {about.offTheClock.map((p) => (
+            <p key={p}>
+              <Hand text={p} />
+            </p>
+          ))}
         </div>
       </section>
 
-      <section aria-label="Education" className="flex flex-wrap items-baseline gap-x-8 gap-y-3 border-t border-line py-12">
-        <Eyebrow className="shrink-0 basis-[180px]">{"// education"}</Eyebrow>
-        <p className="min-w-0 flex-[1_1_400px] text-[17px] leading-[1.6]">
-          {education.degree ?? <span className="text-muted">[DEGREE] in [Computer Science / IT]</span>}{" "}
-          <span className="text-muted">
-            · {education.institution ?? "[INSTITUTION]"} · {education.year ?? "[YEAR]"}
-          </span>
+      <section className="mt-14 rounded-2xl border bg-background p-6">
+        <h2 className="text-xl font-bold tracking-tight">Let&apos;s connect</h2>
+        <p className="mt-3 leading-relaxed text-muted-foreground">
+          Have an interesting idea, something to build together, or just want to talk backend engineering? Feel free to reach out.
         </p>
+        <div className="mt-5 flex gap-2">
+          {site.email && (
+            <a href={`mailto:${site.email}`} aria-label="Email" className={iconBtn}>
+              <Mail size={16} />
+            </a>
+          )}
+          {site.x && (
+            <a href={site.x} target="_blank" rel="noopener noreferrer" aria-label="X" className={iconBtn}>
+              <XIcon size={14} />
+            </a>
+          )}
+          <a href={site.github.url} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className={iconBtn}>
+            <GithubIcon size={15} />
+          </a>
+          <a href={site.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={iconBtn}>
+            <LinkedinIcon size={16} />
+          </a>
+        </div>
       </section>
-
-      <section
-        aria-labelledby="say-hi"
-        className="flex flex-wrap items-center justify-between gap-5 border-t border-line pt-16 pb-[72px]"
-      >
-        <h2 id="say-hi" className="font-mono text-[30px] font-medium tracking-[-0.02em] sm:text-4xl">
-          <span className="text-accent">$</span> say hi
-        </h2>
-        <ContactLinks variant="arrows" />
-      </section>
-    </>
+    </Container>
   );
 }

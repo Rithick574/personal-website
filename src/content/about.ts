@@ -1,10 +1,25 @@
-export const principles = [
-  { n: "01", title: "Keep learning", body: "Tools come and go. I try to understand what's underneath them." },
-  { n: "02", title: "Keep questioning", body: "The first explanation for a bug is rarely the whole story. I dig until it is." },
-  { n: "03", title: "Keep improving", body: "Small, steady fixes — to code, to systems, to how I work — add up." },
-];
-
-export const interests = {
-  keyboard: ["Software engineering", "The JavaScript ecosystem", "System design", "AI & AI-assisted development"],
-  away: ["Motorcycling & road trips", "Exploring new places", "Strength training", "Learning something new"],
+export const about = {
+  heading: "Learn. Question. Improve.",
+  tags: [
+    { label: "Backend", tone: "sky" },
+    { label: "Databases", tone: "emerald" },
+    { label: "Systems", tone: "amber" },
+    { label: "Curious", tone: "violet" },
+  ],
+  focus: "Backend · Databases · Performance",
+  paragraphs: [
+    "I'm a full stack developer with **2+ years of experience** building web applications in the **React and Node.js** ecosystem. Over time I've been pulled further toward the **backend**: databases, distributed systems and performance.",
+    "At **NuvemRx** I contribute to the Louvir platform — building features, processing large datasets, **optimising PostgreSQL queries**, investigating production issues and making the app more reliable.",
+    "I taught myself full-stack JavaScript one project at a time: a server-rendered e-commerce store, a MERN user management app, a **microservices e-learning platform** on Kafka and Kubernetes, and an AI interview-practice app.",
+    "Lately I'm curious how coding agents like **Claude Code and Cursor** change the way engineers work, and I'm spending time on **system design** and distributed systems.",
+  ],
+  principles: [
+    { title: "Keep learning", body: "Tools come and go. I try to understand what's underneath them." },
+    { title: "Keep questioning", body: "The first explanation for a bug is rarely the whole story. I dig until it is." },
+    { title: "Keep improving", body: "Small, steady fixes — to code, to systems, to how I work — add up." },
+  ],
+  offTheClock: [
+    "When I'm away from the keyboard you'll probably find me on a ~motorcycle~ — I love ~road trips~ and exploring new places.",
+    "I also enjoy ~strength training~, and picking up something new just to see how it works.",
+  ],
 };

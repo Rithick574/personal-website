@@ -1,0 +1,88 @@
+import {
+  siApachekafka, siClaude, siCloudinary, siCursor, siDbeaver, siDocker, siEjs, siExpress, siGit,
+  siGithub, siGooglegemini, siJavascript, siKubernetes, siMongodb, siMysql, siNestjs, siNextdotjs,
+  siNodedotjs, siPostgresql, siPostman, siReact, siRedux, siSocketdotio, siStripe, siTailwindcss,
+  siTypescript, siX,
+} from "simple-icons";
+import type { SimpleIcon } from "simple-icons";
+
+const brands: Record<string, SimpleIcon> = {
+  JavaScript: siJavascript, TypeScript: siTypescript, React: siReact, "Next.js": siNextdotjs,
+  "Node.js": siNodedotjs, Express: siExpress, NestJS: siNestjs, PostgreSQL: siPostgresql,
+  MongoDB: siMongodb, MySQL: siMysql, Redux: siRedux, Docker: siDocker, Kubernetes: siKubernetes,
+  Kafka: siApachekafka, "Socket.io": siSocketdotio, "Tailwind CSS": siTailwindcss, Git: siGit,
+  GitHub: siGithub, Postman: siPostman, DBeaver: siDbeaver, Gemini: siGooglegemini, Claude: siClaude,
+  Cursor: siCursor, Stripe: siStripe, Cloudinary: siCloudinary, EJS: siEjs,
+};
+
+function isDark(hex: string) {
+  const n = parseInt(hex, 16);
+  const lum = (0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255;
+  return lum < 0.25;
+}
+
+/** Brand-coloured logo. Near-black brands switch to the foreground colour in dark mode. */
+export function TechIcon({ name, size = 16 }: { name: string; size?: number }) {
+  const icon = brands[name];
+  if (!icon) {
+    // Simple Icons doesn't ship AWS / Azure logos — use a small wordmark instead.
+    return (
+      <span
+        aria-hidden="true"
+        style={{ fontSize: Math.max(8, Math.round(size * 0.5)), minWidth: size, height: size }}
+        className="inline-flex shrink-0 items-center justify-center font-mono font-bold tracking-tight text-[#0078d4] lowercase dark:text-sky-400"
+      >
+        {name === "AWS" ? "aws" : name.slice(0, 2)}
+      </span>
+    );
+  }
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      fill="currentColor"
+      style={{ color: `#${icon.hex}` }}
+      className={`shrink-0 ${isDark(icon.hex) ? "dark:!text-foreground" : ""}`}
+    >
+      <path d={icon.path} />
+    </svg>
+  );
+}
+
+export function GithubIcon({ size = 18 }: { size?: number }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" width={size} height={size} fill="currentColor">
+      <path d={siGithub.path} />
+    </svg>
+  );
+}
+
+export function XIcon({ size = 18 }: { size?: number }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" width={size} height={size} fill="currentColor">
+      <path d={siX.path} />
+    </svg>
+  );
+}
+
+/** Outline "in" mark (Simple Icons no longer ships LinkedIn). */
+export function LinkedinIcon({ size = 18 }: { size?: number }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.8}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <path d="M8 10.5V16M8 7.75v.01M12 16v-5.5M12 13a2.5 2.5 0 0 1 5 0v3" />
+    </svg>
+  );
+}

@@ -1,18 +1,37 @@
+import Link from "next/link";
+import { Coffee, Heart, Home, Music } from "lucide-react";
 import { site } from "@/content/site";
+import { GithubIcon, LinkedinIcon, XIcon } from "@/lib/icons";
+
+const btn = "flex size-8 items-center justify-center rounded-md border bg-background text-muted-foreground hover:text-foreground";
 
 export function Footer() {
   return (
-    <footer className="flex flex-wrap justify-between gap-3 border-t border-line pt-7 pb-10 font-mono text-[13px] text-muted">
-      <span>© 2026 {site.name}</span>
-      <span>
-        <a href={site.links.github} className="py-3 underline hover:text-accent">
-          github
-        </a>{" "}
-        ·{" "}
-        <a href={site.links.linkedin} className="py-3 underline hover:text-accent">
-          linkedin
-        </a>
-      </span>
+    <footer className="mt-24 border-t">
+      <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-between gap-4 px-6 py-6">
+        <div className="font-mono text-xs leading-relaxed text-muted-foreground">
+          <p>© 2026 {site.name}</p>
+          <p className="flex items-center gap-1">
+            Built with love <Heart size={11} />, music <Music size={11} /> &amp; coffee <Coffee size={11} />
+          </p>
+        </div>
+        <div className="flex items-center gap-2">
+          <Link href="/" aria-label="Home" className={btn}>
+            <Home size={15} />
+          </Link>
+          <a href={site.github.url} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className={btn}>
+            <GithubIcon size={14} />
+          </a>
+          {site.x && (
+            <a href={site.x} target="_blank" rel="noopener noreferrer" aria-label="X" className={btn}>
+              <XIcon size={13} />
+            </a>
+          )}
+          <a href={site.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={btn}>
+            <LinkedinIcon size={15} />
+          </a>
+        </div>
+      </div>
     </footer>
   );
 }

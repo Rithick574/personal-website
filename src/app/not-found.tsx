@@ -1,15 +1,14 @@
-import { PrimaryButton } from "@/components/ui";
+import Link from "next/link";
+import { Container } from "@/components/ui";
 
 export default function NotFound() {
   return (
-    <section className="flex flex-col items-start gap-6 py-24">
-      <p className="font-mono text-sm text-muted">
-        <span className="text-accent">$</span> cd ./this-page
-      </p>
-      <h1 className="font-mono text-[32px] font-medium tracking-[-0.02em] sm:text-[44px]">
-        404: no such file or directory
-      </h1>
-      <PrimaryButton href="/">cd ~</PrimaryButton>
-    </section>
+    <Container className="flex flex-col items-start gap-4 py-32">
+      <p className="font-mono text-sm text-muted-foreground">404</p>
+      <h1 className="text-3xl font-bold tracking-tight">This page doesn&apos;t exist.</h1>
+      <Link href="/" className="rounded-full bg-primary px-5 py-2 text-sm font-medium text-primary-foreground">
+        Back home
+      </Link>
+    </Container>
   );
 }

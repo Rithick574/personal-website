@@ -1,38 +1,52 @@
 /**
- * Site-wide facts. Anything set to `null` is a placeholder still to be filled
- * in by Rithick — the UI shows a muted `[PLACEHOLDER]` until it is.
- * Never guess these values.
+ * Everything personal lives in src/content — components only read from here.
+ * `null` = not provided yet; the UI hides it or falls back gracefully.
  */
 export const site = {
   name: "Rithick Parangen",
+  shortName: "Rithick",
+  title: "Full Stack Developer",
   location: "Kerala, India",
-  timezone: "IST (UTC+5:30)",
-  experience: "2+ years",
-  company: "NuvemRx",
-  product: "Louvir",
+  timeZone: "Asia/Kolkata",
+  url: null as string | null, // TODO(Rithick): production URL once deployed
 
-  /** TODO(Rithick): contact email. */
+  bio: "Full Stack Developer with 2+ years of experience building production web applications with React, Node.js and PostgreSQL. I enjoy the hard backend problems — processing large files, tuning slow queries, keeping data clean and chasing down production issues until they make sense.",
+
+  /** TODO(Rithick): contact email. Email links/actions are hidden until set. */
   email: null as string | null,
-  /** TODO(Rithick): drop the PDF in /public and set this to "/resume.pdf". */
-  resumeUrl: null as string | null,
-  /** TODO(Rithick): drop a photo in /public and set this, e.g. "/rithick.jpg". */
-  photoUrl: null as string | null,
+  /** TODO(Rithick): put your PDF at public/resume.pdf and set "/resume.pdf". */
+  resumePdf: null as string | null,
 
-  links: {
-    github: "https://github.com/Rithick574",
-    githubLabel: "github/Rithick574",
-    linkedin: "https://www.linkedin.com/in/rithick-parangen-678167214/",
-    linkedinLabel: "linkedin/rithick-parangen",
-  },
-} as const;
+  /** Status shown with a green dot (About page, contact card). */
+  status: "Building at NuvemRx",
+
+  /** TODO(Rithick): send images → put them in public/images and set paths. */
+  banner: null as null | { type: "image" | "video"; src: string; alt: string },
+  avatar: null as null | { src: string; alt: string },
+
+  /** TODO(Rithick): favourite tracks. Put audio files in public/music, e.g. { title, artist, src: "/music/song.mp3" }. */
+  playlist: [] as { title: string; artist: string; src: string }[],
+
+  github: { username: "Rithick574", url: "https://github.com/Rithick574" },
+  linkedin: "https://www.linkedin.com/in/rithick-parangen-678167214/",
+  x: null as string | null, // TODO(Rithick): X/Twitter profile, if any
+
+  /** Contact form: a Web3Forms access key (free, web3forms.com). Until set, the form opens the visitor's mail app. */
+  web3formsKey: null as string | null,
+
+  /** Guestbook via giscus (GitHub Discussions). Fill from https://giscus.app once a repo is set up. */
+  giscus: null as null | { repo: string; repoId: string; category: string; categoryId: string },
+};
 
 export const nav = [
-  { href: "/", label: "/home" },
-  { href: "/work", label: "/work" },
-  { href: "/experience", label: "/experience" },
-  { href: "/about", label: "/about" },
-  { href: "/notes", label: "/notes" },
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/work", label: "Work" },
 ] as const;
 
-/** Where the "resume.pdf" header link goes until the PDF exists. */
-export const resumeHref = site.resumeUrl ?? "/experience#resume";
+export const moreNav = [
+  { href: "/projects", label: "Projects", description: "Things I've built" },
+  { href: "/blog", label: "Blog", description: "Notes and write-ups" },
+  { href: "/guestbook", label: "Guestbook", description: "Leave a note" },
+  { href: "/resume", label: "Resume", description: "The one-page version" },
+] as const;
