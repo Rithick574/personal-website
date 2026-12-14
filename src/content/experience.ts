@@ -83,4 +83,23 @@ export const experiences: Experience[] = [
     ],
     stack: ["JavaScript", "React", "Node.js", "PostgreSQL", "AWS"],
   },
+  {
+    slug: "freelance",
+    company: "Freelance & personal projects",
+    monogram: "F",
+    logo: null,
+    url: null,
+    role: "Full Stack Developer",
+    period: "Before Dec 2024", // TODO(Rithick): add the start, e.g. "Jun 2023 – Nov 2024"
+    employment: "Self-employed",
+    location: "Kerala, India",
+    workMode: "Remote",
+    current: false,
+    // TODO(Rithick): name a few freelance projects/clients if you can share them.
+    points: [
+      "Took on multiple freelance projects, building full stack web applications end to end.",
+      "Built personal projects to go deeper: a microservices e-learning platform on Kafka and Kubernetes, an AI mock-interview app on the Gemini API, a MERN user management app and a server-rendered e-commerce store.",
+    ],
+    stack: ["JavaScript", "TypeScript", "React", "Next.js", "Node.js", "Express", "MongoDB", "Kafka", "Docker", "Gemini"],
+  },
 ];

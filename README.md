@@ -44,12 +44,12 @@ All personal content is in `src/content/`. Components only read from there, and 
 ### Still to fill in (`TODO(Rithick)` in the code)
 
 - **Cover (optional):** the animated scene in `CoverArt.tsx` is the default. To use your own image or video instead, add it to `public/images/` and set `site.banner`.
-- **Music:** add audio files to `public/music/` and add `{ title, artist, src }` entries to `site.playlist`.
-- **Email:** set `site.email` to show the email links and the palette action.
+- **Music:** add more audio files to `public/music/` and add `{ title, artist, src }` entries to `site.playlist`. The Next button turns on once there are two or more tracks.
 - **Resume:** add `public/resume.pdf` and set `site.resumePdf: "/resume.pdf"`.
 - **Louvir:** add what you worked on in `experience.ts`. LinkedIn only lists its skills.
+- **Freelance:** add the start date, and some projects if you can share them, in `experience.ts`.
+- **Education:** add the college names and years in `education.ts`.
 - **Project screenshots:** set `image` for each project in `projects.ts`.
-- **X/Twitter:** set `site.x` if you want it shown.
 - **Deployed URL:** set `site.url`.
 
 ### Visitor counter
@@ -59,9 +59,13 @@ The counter uses [abacus](https://abacus.jasoncameron.dev), which is free and ne
 - `localhost` only reads the count and never adds to it.
 - If the service is down, the counter is hidden.
 
-### Contact form (optional)
+### Contact form
 
-Get a free access key at [web3forms.com](https://web3forms.com) and put it in `site.web3formsKey`. Until a key is set, the form opens the visitor's mail app instead (this needs `site.email`).
+Messages from "Send a Message" are emailed to `site.email` through [FormSubmit](https://formsubmit.co), which needs no account.
+
+**One-time step after deploying:** send yourself one test message. FormSubmit replies with an "Activate Form" email; click the link in it. Messages are only delivered after that.
+
+If sending fails, the visitor gets a link to open the message in their own mail app. To use [Web3Forms](https://web3forms.com) instead, put its access key in `site.web3formsKey`.
 
 ### Guestbook (optional)
 

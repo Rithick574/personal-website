@@ -1,15 +1,10 @@
 "use client";
 
-import { useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { MapPin, Pause, Play, SkipForward } from "lucide-react";
 import { site } from "@/content/site";
 
 /* ---------------------------------------------------------- live clock */
-const subscribeSecond = (cb: () => void) => {
-  const id = setInterval(cb, 1000);
-  return () => clearInterval(id);
-};
-
 function offsetMinutes(timeZone: string, at: Date) {
   const local = new Date(at.toLocaleString("en-US", { timeZone }));
   const utc = new Date(at.toLocaleString("en-US", { timeZone: "UTC" }));
@@ -25,17 +20,42 @@ function relative(diff: number) {
   return `${span} ${diff > 0 ? "ahead" : "behind"}`;
 }
 
+function readClock() {
+  const now = new Date();
+  const time = now.toLocaleTimeString("en-US", { timeZone: site.timeZone, hour: "numeric", minute: "2-digit", second: "2-digit" });
+  const diff = offsetMinutes(site.timeZone, now) - -now.getTimezoneOffset();
+  return `${time}|${relative(diff)}`;
+}
+
+/* The snapshot is cached and only changes on the 1s tick, so getSnapshot returns
+   the same value between ticks (React requires that; reading the time directly
+   could differ across a second boundary and trigger the infinite-loop warning). */
+let clockSnapshot: string | null = null;
+const listeners = new Set<() => void>();
+let clockTimer: ReturnType<typeof setInterval> | null = null;
+
+function subscribeClock(cb: () => void) {
+  listeners.add(cb);
+  if (!clockTimer) {
+    clockSnapshot = readClock();
+    clockTimer = setInterval(() => {
+      clockSnapshot = readClock();
+      listeners.forEach((l) => l());
+    }, 1000);
+  }
+  return () => {
+    listeners.delete(cb);
+    if (!listeners.size && clockTimer) {
+      clearInterval(clockTimer);
+      clockTimer = null;
+    }
+  };
+}
+const getClockSnapshot = () => (clockSnapshot ??= readClock());
+const getServerClockSnapshot = () => null;
+
 export function LocalClock() {
-  const snapshot = useSyncExternalStore(
-    subscribeSecond,
-    () => {
-      const now = new Date();
-      const time = now.toLocaleTimeString("en-US", { timeZone: site.timeZone, hour: "numeric", minute: "2-digit", second: "2-digit" });
-      const diff = offsetMinutes(site.timeZone, now) - -now.getTimezoneOffset();
-      return `${time}|${relative(diff)}`;
-    },
-    () => null,
-  );
+  const snapshot = useSyncExternalStore(subscribeClock, getClockSnapshot, getServerClockSnapshot);
   const [time, rel] = snapshot ? snapshot.split("|") : ["--:--:--", ""];
   return (
     <p className="flex flex-wrap items-center justify-end gap-x-1.5 text-sm text-muted-foreground" title={`My local time in ${site.location}`}>
@@ -114,6 +134,35 @@ export function Avatar() {
   );
 }
 
+/* ------------------------------------------------------ rotating role */
+/** Cycles through the roles under the name. With reduced motion it shows them all, still. */
+export function RoleRotator({ roles, every = 2000 }: { roles: readonly string[]; every?: number }) {
+  const [i, setI] = useState(0);
+  const [still, setStill] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setStill(mq.matches);
+    mq.addEventListener("change", sync);
+    queueMicrotask(sync);
+    const id = setInterval(() => !mq.matches && setI((n) => (n + 1) % roles.length), every);
+    return () => {
+      clearInterval(id);
+      mq.removeEventListener("change", sync);
+    };
+  }, [roles.length, every]);
+
+  const cls = "text-lg font-medium tracking-wide text-muted-foreground";
+  if (still) return <p className={cls}>{roles.join(" · ")}</p>;
+  return (
+    <p className={`${cls} h-7 overflow-hidden`}>
+      <span className="sr-only">{roles.join(" and ")}</span>
+      <span key={i} aria-hidden="true" className="animate-role-in inline-block">
+        {roles[i]}
+      </span>
+    </p>
+  );
+}
+
 /* --------------------------------------------------------- santa hat */
 const subscribeNever = () => () => {};
 export function SantaHat() {
@@ -140,8 +189,12 @@ export function MusicPlayer() {
     const a = audioRef.current;
     if (!a) return;
     if (a.paused) {
-      await a.play();
-      setPlaying(true);
+      try {
+        await a.play();
+        setPlaying(true);
+      } catch {
+        setPlaying(false); // e.g. the browser blocked playback or the file failed to load
+      }
     } else {
       a.pause();
       setPlaying(false);

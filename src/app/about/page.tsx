@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Mail } from "lucide-react";
+import { Education } from "@/components/Education";
 import { BackLink, Container, GreenDot, Rich } from "@/components/ui";
 import { about } from "@/content/about";
+import { education } from "@/content/education";
 import { site } from "@/content/site";
 import { GithubIcon, LinkedinIcon, XIcon } from "@/lib/icons";
 
@@ -39,8 +41,8 @@ export default function AboutPage() {
       <BackLink href="/" label="Back home" />
       <h1 className="mt-6 text-3xl font-bold tracking-tight">{about.heading}</h1>
       <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-        I&apos;m {site.name} — a <span className="font-semibold text-emerald-600 dark:text-emerald-400">full stack developer</span> who
-        leans <span className="font-semibold text-emerald-600 dark:text-emerald-400">backend</span>, from {site.location}.
+        I&apos;m {site.name} — an <span className="font-semibold text-emerald-600 dark:text-emerald-400">AI engineer</span> and{" "}
+        <span className="font-semibold text-emerald-600 dark:text-emerald-400">full stack developer</span> who leans backend, from {site.location}.
       </p>
 
       <ul className="mt-6 flex flex-wrap gap-2">
@@ -77,6 +79,13 @@ export default function AboutPage() {
               <Rich text={p} />
             </p>
           ))}
+        </div>
+      </section>
+
+      <section className="mt-14">
+        <h2 className="text-xl font-bold tracking-tight">Education</h2>
+        <div className="mt-5">
+          <Education items={education} />
         </div>
       </section>
 

@@ -3,7 +3,7 @@ import { ArrowRight, BadgeCheck, FileText, Mail, MessageCircle } from "lucide-re
 import { site } from "@/content/site";
 import { GithubIcon, LinkedinIcon, XIcon } from "@/lib/icons";
 import { CoverArt } from "./CoverArt";
-import { Avatar, LocalClock, MusicPlayer, SantaHat } from "./HeroClient";
+import { Avatar, LocalClock, MusicPlayer, RoleRotator, SantaHat } from "./HeroClient";
 import { PaletteButton } from "./PaletteButton";
 
 const iconLink = "rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground";
@@ -35,7 +35,7 @@ export function Hero() {
           {site.name}
           <BadgeCheck size={28} className="fill-sky-500 text-white dark:text-background" aria-label="Verified" />
         </h1>
-        <p className="text-lg font-medium tracking-wide text-muted-foreground">{site.title}</p>
+        <RoleRotator roles={site.roles} />
       </div>
 
       <div className="mt-5 flex flex-wrap gap-3">

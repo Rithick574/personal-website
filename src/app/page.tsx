@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Calendar, PenLine } from "lucide-react";
 import { Certifications } from "@/components/Certifications";
 import { Contact } from "@/components/Contact";
+import { Education } from "@/components/Education";
 import { ExperienceAccordion } from "@/components/ExperienceItem";
 import { GithubActivity } from "@/components/GithubActivity";
 import { Hero } from "@/components/Hero";
@@ -10,6 +11,7 @@ import { QuoteCard } from "@/components/QuoteCard";
 import { Container, Label, SectionHeading, ShowAll, TechChip } from "@/components/ui";
 import { posts } from "@/content/blog";
 import { certifications } from "@/content/certifications";
+import { education } from "@/content/education";
 import { experiences } from "@/content/experience";
 import { projects } from "@/content/projects";
 import { techStack } from "@/content/stack";
@@ -23,7 +25,7 @@ export default function HomePage() {
       <section aria-labelledby="experience" className="mt-20">
         <SectionHeading id="experience" title="Experience" />
         <div className="flex flex-col gap-6">
-          {experiences.slice(0, 2).map((e, i) => (
+          {experiences.slice(0, 3).map((e, i) => (
             <ExperienceAccordion key={e.slug} exp={e} defaultOpen={i === 0} />
           ))}
         </div>
@@ -34,6 +36,11 @@ export default function HomePage() {
         <SectionHeading id="certifications" eyebrow="Credentials" title={`Licenses & certifications (${certifications.length})`} />
         <Certifications items={certifications} />
         <ShowAll href="/certifications">View all licenses &amp; certifications</ShowAll>
+      </section>
+
+      <section aria-labelledby="education" className="mt-20">
+        <SectionHeading id="education" eyebrow="Background" title="Education" />
+        <Education items={education} />
       </section>
 
       <section aria-labelledby="projects" className="mt-20">
