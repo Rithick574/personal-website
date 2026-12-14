@@ -29,6 +29,8 @@ export function WorkingBadge() {
 }
 
 export function ExperienceHeader({ exp }: { exp: Experience }) {
+  // LinkedIn-style: with a promotion, the company is a group header and each role gets its own row.
+  const history = exp.roles && exp.roles.length > 1 ? exp.roles : null;
   return (
     <div className="flex min-w-0 flex-1 flex-wrap items-start justify-between gap-x-6 gap-y-1">
       <div className="flex flex-col gap-0.5">
@@ -42,15 +44,46 @@ export function ExperienceHeader({ exp }: { exp: Experience }) {
           )}
           {exp.current && <WorkingBadge />}
         </h3>
-        <p className="text-muted-foreground">
-          {exp.role} <span className="text-sm">· {exp.employment}</span>
-        </p>
+        {history ? (
+          <p className="text-sm text-muted-foreground">{exp.employment}</p>
+        ) : (
+          <p className="text-muted-foreground">
+            {exp.role} <span className="text-sm">· {exp.employment}</span>
+          </p>
+        )}
         <p className="mt-0.5 flex items-start gap-1.5 text-sm text-muted-foreground">
           <MapPin size={14} className="mt-[3px] shrink-0" aria-label="Location" />
           <span>
             {exp.location} · {exp.workMode}
           </span>
         </p>
+        {history && (
+          <ol aria-label={`Roles at ${exp.company}`} className="mt-4 flex flex-col">
+            {history.map((r, i) => (
+              <li key={r.title + r.period} className="relative pb-4 pl-6 last:pb-0">
+                {i < history.length - 1 && (
+                  <span aria-hidden="true" className="absolute top-4 -bottom-0.5 left-[4.5px] w-px bg-border" />
+                )}
+                <span
+                  aria-hidden="true"
+                  className={`absolute top-[5px] left-0 size-2.5 rounded-full ring-4 ring-background ${
+                    i === 0 ? "bg-emerald-500" : "bg-muted-foreground/60"
+                  }`}
+                />
+                <p className="flex flex-wrap items-center gap-2 font-medium text-foreground">
+                  {r.title}
+                  {i === 0 && (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                      <span className="size-1.5 rounded-full bg-emerald-500" />
+                      Promoted
+                    </span>
+                  )}
+                </p>
+                <p className="text-sm text-muted-foreground">{r.period}</p>
+              </li>
+            ))}
+          </ol>
+        )}
       </div>
       <div className="text-sm text-muted-foreground sm:text-right">
         <span>{exp.period}</span>

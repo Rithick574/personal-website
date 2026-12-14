@@ -46,7 +46,7 @@ export default function HomePage() {
       <section aria-labelledby="projects" className="mt-20">
         <SectionHeading id="projects" title="Projects" />
         <div className="grid gap-5 md:grid-cols-2">
-          {projects.slice(0, 2).map((p) => (
+          {projects.slice(0, 4).map((p) => (
             <ProjectCard key={p.slug} project={p} />
           ))}
         </div>

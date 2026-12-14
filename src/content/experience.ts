@@ -6,6 +6,8 @@ export type Experience = {
   url: string | null;
   role: string;
   period: string;
+  /** Role history at this company, newest first — shown when someone was promoted. */
+  roles?: { title: string; period: string }[];
   employment: string; // e.g. "Full-time"
   location: string; // company location
   workMode: string; // e.g. "Remote"
@@ -22,8 +24,12 @@ export const experiences: Experience[] = [
     monogram: "N",
     logo: "/images/logos/nuvemrx.png",
     url: null,
-    role: "Jr. Full Stack Developer",
+    role: "Full Stack Developer",
     period: "Aug 2025 – Present",
+    roles: [
+      { title: "Full Stack Developer", period: "Dec 2026 – Present" },
+      { title: "Jr. Full Stack Developer", period: "Aug 2025 – Dec 2026" },
+    ],
     employment: "Full-time",
     location: "Sharon Hill, Pennsylvania, United States",
     workMode: "Remote",

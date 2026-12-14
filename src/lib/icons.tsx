@@ -1,8 +1,12 @@
+import type { LucideIcon } from "lucide-react";
+import { Bot, Hexagon, SquareTerminal, Zap } from "lucide-react";
 import {
-  siApachekafka, siClaude, siCloudinary, siCursor, siDbeaver, siDocker, siEjs, siExpress, siGit,
-  siGithub, siGooglegemini, siJavascript, siKubernetes, siMongodb, siMysql, siNestjs, siNextdotjs,
-  siNodedotjs, siPostgresql, siPostman, siReact, siRedux, siSocketdotio, siStripe, siTailwindcss,
-  siTypescript, siX,
+  siAntdesign, siApachekafka, siBootstrap, siBun, siClaude, siClerk, siCloudflare, siCloudinary, siDart,
+  siCursor, siDbeaver, siDocker, siDrizzle, siEjs, siElasticsearch, siExpress, siFastapi, siGit,
+  siGithub, siGithubactions, siGitlab, siGooglegemini, siHandlebarsdotjs, siHono, siJavascript, siKubernetes, siMobx,
+  siMongodb, siMysql, siNestjs, siNextdotjs, siNginx, siNodedotjs, siNotion, siPostgresql, siPostman,
+  siPrisma, siPython, siReact, siRedis, siRedux, siRust, siShadcnui, siSocketdotio, siStripe,
+  siTailwindcss, siTypeorm, siTypescript, siVercel, siWebrtc, siX,
 } from "simple-icons";
 import type { SimpleIcon } from "simple-icons";
 
@@ -13,7 +17,16 @@ const brands: Record<string, SimpleIcon> = {
   Kafka: siApachekafka, "Socket.io": siSocketdotio, "Tailwind CSS": siTailwindcss, Git: siGit,
   GitHub: siGithub, Postman: siPostman, DBeaver: siDbeaver, Gemini: siGooglegemini, Claude: siClaude,
   Cursor: siCursor, Stripe: siStripe, Cloudinary: siCloudinary, EJS: siEjs,
+  Python: siPython, Rust: siRust, MobX: siMobx, "shadcn/ui": siShadcnui, "Ant Design": siAntdesign,
+  Bootstrap: siBootstrap, Bun: siBun, Hono: siHono, FastAPI: siFastapi, Redis: siRedis,
+  Elasticsearch: siElasticsearch, Prisma: siPrisma, Drizzle: siDrizzle, TypeORM: siTypeorm,
+  Clerk: siClerk, Cloudflare: siCloudflare, Vercel: siVercel, Nginx: siNginx,
+  "GitHub Actions": siGithubactions, GitLab: siGitlab, Notion: siNotion,
+  "React Native": siReact, WebRTC: siWebrtc, Handlebars: siHandlebarsdotjs, Dart: siDart,
 };
+
+/** Brands Simple Icons doesn't ship (trademark removals) get a neutral glyph instead of a logo. */
+const glyphs: Record<string, LucideIcon> = { ChatGPT: Bot, "Grok Build": SquareTerminal, Groq: Zap, Hygraph: Hexagon };
 
 function isDark(hex: string) {
   const n = parseInt(hex, 16);
@@ -24,6 +37,8 @@ function isDark(hex: string) {
 /** Brand-coloured logo. Near-black brands switch to the foreground colour in dark mode. */
 export function TechIcon({ name, size = 16 }: { name: string; size?: number }) {
   const icon = brands[name];
+  const Glyph = glyphs[name];
+  if (Glyph) return <Glyph aria-hidden="true" size={size} strokeWidth={1.8} className="shrink-0 text-foreground/80" />;
   if (!icon) {
     // Simple Icons doesn't ship AWS / Azure logos — use a small wordmark instead.
     return (

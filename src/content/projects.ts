@@ -1,11 +1,11 @@
 export type Project = {
   slug: string;
   name: string;
-  kind: "Personal project" | "Professional project";
+  kind: "Personal project" | "Professional project" | "Client project";
   status: { label: string; tone: "green" | "amber" | "gray" };
   repo: string | null;
   live: string | null;
-  image: string | null; // TODO(Rithick): screenshot in public/images/projects
+  image: string | null; // screenshot in public/images/projects
   summary: string;
   stack: string[];
   overview: string[];
@@ -13,16 +13,15 @@ export type Project = {
   stackTable: { area: string; tech: string }[];
 };
 
-// Link repos only — nothing here is claimed as deployed.
 export const projects: Project[] = [
   {
     slug: "learnwise",
     name: "LearnWise",
     kind: "Personal project",
-    status: { label: "On GitHub", tone: "gray" },
+    status: { label: "Live", tone: "green" },
     repo: "https://github.com/Rithick574/learnwise-server",
-    live: null,
-    image: null,
+    live: "https://learnwise-client.vercel.app/",
+    image: "/images/projects/learnwise.jpg",
     summary:
       "An e-learning platform with a backend split into microservices that talk over Kafka, real-time features over Socket.io and payments through Stripe.",
     stack: ["React", "TypeScript", "NestJS", "Express", "MongoDB", "Kafka", "Socket.io", "Stripe", "Docker", "Kubernetes"],
@@ -45,26 +44,58 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "nalkera",
+    name: "Nalkera Foodco",
+    kind: "Client project",
+    status: { label: "Live", tone: "green" },
+    repo: null,
+    live: "https://nalkera.com/",
+    image: "/images/projects/nalkera.jpg",
+    summary:
+      "Brand website for Nalkera Foodco, a coconut oil producer from Poochol, Kerala, covering the products, the brand story, ordering and contact.",
+    stack: ["Next.js", "React", "Tailwind CSS", "Vercel"],
+    overview: [
+      "Nalkera Foodco makes coconut oil in Poochol, Kerala. I built their brand website to present the product and make it easy for customers to get in touch and order.",
+      "It's a Next.js site styled with Tailwind CSS, prerendered and served from Vercel.",
+    ],
+    features: [
+      { title: "Brand storytelling", body: "Home, About Us and Our Story pages built around the brand's Kerala roots." },
+      { title: "Products and ordering", body: "Product pages and an order section that point customers to a direct enquiry." },
+      { title: "Contact on WhatsApp", body: "Enquiries go straight to WhatsApp or a phone call." },
+      { title: "Fast and static", body: "Pages are prerendered and cached on Vercel's edge." },
+    ],
+    stackTable: [
+      { area: "Frontend", tech: "Next.js, React, Tailwind CSS" },
+      { area: "Hosting", tech: "Vercel" },
+    ],
+  },
+  {
     slug: "ai-mock-interview",
     name: "AI Mock Interview",
     kind: "Personal project",
-    status: { label: "On GitHub", tone: "gray" },
+    status: { label: "Live", tone: "green" },
     repo: "https://github.com/Rithick574/AI-Mock-Interview-App-with-Next-JS",
-    live: null,
-    image: null,
-    summary: "A Next.js app for practising technical interviews, with AI-generated feedback on answers from the Gemini API.",
-    stack: ["Next.js", "JavaScript", "Gemini"],
+    live: "https://ai-mock-interview.vercel.app/",
+    image: "/images/projects/ai-mock-interview.jpg",
+    summary:
+      "A Next.js app for practising interviews: answer on camera, speak your answers, and get AI feedback on each one from the Gemini API.",
+    stack: ["Next.js", "React", "Gemini", "Clerk", "PostgreSQL", "Drizzle", "Tailwind CSS", "shadcn/ui"],
     overview: [
-      "AI Mock Interview is a Next.js app for practising technical interviews.",
-      "Answers are sent to the Gemini API, which returns feedback on each response.",
+      "AI Mock Interview is a Next.js app for practising interviews.",
+      "Gemini generates the questions and rates each answer. You answer out loud with your webcam on, speech is converted to text, and sign-in is handled by Clerk. Interviews and feedback are stored in Postgres (Neon) through Drizzle ORM.",
     ],
     features: [
-      { title: "Interview practice", body: "Work through interview questions in the browser." },
-      { title: "AI feedback", body: "Feedback on each answer generated with the Gemini API." },
+      { title: "AI-generated interviews", body: "Questions are generated with the Gemini API for the role and experience you enter." },
+      { title: "Answer out loud", body: "Webcam preview and speech-to-text, so answers are spoken rather than typed." },
+      { title: "Feedback on every answer", body: "Gemini rates each answer and suggests how to improve it." },
+      { title: "Accounts and history", body: "Clerk authentication, with past interviews and feedback saved per user." },
     ],
     stackTable: [
-      { area: "App", tech: "Next.js, JavaScript" },
+      { area: "App", tech: "Next.js, React, Tailwind CSS, shadcn/ui" },
       { area: "AI", tech: "Gemini API" },
+      { area: "Auth", tech: "Clerk" },
+      { area: "Data", tech: "PostgreSQL (Neon), Drizzle ORM" },
+      { area: "Hosting", tech: "Vercel" },
     ],
   },
   {
