@@ -6,14 +6,14 @@ import {
   siGithub, siGithubactions, siGitlab, siGooglegemini, siHandlebarsdotjs, siHono, siJavascript, siKubernetes, siMobx,
   siMongodb, siMysql, siNestjs, siNextdotjs, siNginx, siNodedotjs, siNotion, siPostgresql, siPostman,
   siPrisma, siPython, siReact, siRedis, siRedux, siRust, siShadcnui, siSocketdotio, siStripe,
-  siTailwindcss, siTypeorm, siTypescript, siVercel, siWebrtc, siX,
+  siTailwindcss, siTerraform, siTypeorm, siTypescript, siVercel, siWebrtc, siX,
 } from "simple-icons";
 import type { SimpleIcon } from "simple-icons";
 
 const brands: Record<string, SimpleIcon> = {
   JavaScript: siJavascript, TypeScript: siTypescript, React: siReact, "Next.js": siNextdotjs,
   "Node.js": siNodedotjs, Express: siExpress, NestJS: siNestjs, PostgreSQL: siPostgresql,
-  MongoDB: siMongodb, MySQL: siMysql, Redux: siRedux, Docker: siDocker, Kubernetes: siKubernetes,
+  MongoDB: siMongodb, MySQL: siMysql, Redux: siRedux, Docker: siDocker, Kubernetes: siKubernetes, Terraform: siTerraform,
   Kafka: siApachekafka, "Socket.io": siSocketdotio, "Tailwind CSS": siTailwindcss, Git: siGit,
   GitHub: siGithub, Postman: siPostman, DBeaver: siDbeaver, Gemini: siGooglegemini, Claude: siClaude,
   Cursor: siCursor, Stripe: siStripe, Cloudinary: siCloudinary, EJS: siEjs,

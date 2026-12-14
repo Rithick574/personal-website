@@ -67,18 +67,30 @@ export function LocalClock({ className = "justify-end" }: { className?: string }
 }
 
 /* ---------------------------------------------------- avatar + click me */
-/** Placeholder shown until the visitor clicks: a hooded figure peeking at the "click me!" note. */
+/** Placeholder shown until the visitor clicks: a young guy with short spiky hair and a grin, in a T-shirt. */
 function DummyAvatar() {
+  const hair = "#4a3428";
   return (
     <svg viewBox="0 0 100 100" className="size-full text-muted-foreground" aria-hidden="true">
       <rect width="100" height="100" fill="var(--muted)" />
-      <path d="M27 60C23 30 37 17 50 17s27 13 23 43Z" fill="currentColor" opacity=".45" />
-      <path d="M8 106c2-27 19-40 42-40s40 13 42 40Z" fill="currentColor" opacity=".45" />
-      <circle cx="50" cy="45" r="15.5" fill="var(--background)" />
-      <circle cx="55" cy="44" r="2" fill="currentColor" />
-      <circle cx="63" cy="44" r="2" fill="currentColor" />
-      <path d="M55 52q4 2.5 7.5 0" stroke="currentColor" strokeWidth="1.6" fill="none" strokeLinecap="round" />
-      <path d="M44 70v12M56 70v12" stroke="var(--background)" strokeWidth="1.6" strokeLinecap="round" opacity=".7" />
+      {/* T-shirt with crew neck */}
+      <path d="M8 108c1-22 18-33 42-33s41 11 42 33Z" fill="currentColor" opacity=".45" />
+      <path d="M42 75.5q8 5 16 0" fill="none" stroke="var(--muted)" strokeWidth="2.4" strokeLinecap="round" />
+      {/* neck, ears, face */}
+      <rect x="44" y="60" width="12" height="15" rx="4" fill="#c9ab92" />
+      <ellipse cx="34.5" cy="49" rx="3.2" ry="4.2" fill="#d4b59b" />
+      <ellipse cx="65.5" cy="49" rx="3.2" ry="4.2" fill="#d4b59b" />
+      <path d="M35 46c0-11 6.5-17.5 15-17.5S65 35 65 46v2c0 10.5-6.5 16.5-15 16.5S35 58.5 35 48Z" fill="#e3c6ac" />
+      {/* short spiky hair with a fringe */}
+      <path d="M34.2 47C33 36 36.5 29 41.5 26.5L42.5 22.8 45.8 25.2 48.8 21.6 51.8 24.6 55.6 22.2 57.2 25.8C63 28.5 67 35.5 65.8 47L64 45.5C63.4 41 62 38 60 36.2L57.4 38.6 55.2 34.8 51.6 37.8 49.2 34.2 45.6 37.4 43.4 34.8 40.8 38C38.6 39.5 37 42.5 36.2 45.5Z" fill={hair} />
+      <path d="M45 28.5q5-2.5 10 0" fill="none" stroke="#6b4c3b" strokeWidth="1.2" strokeLinecap="round" opacity=".8" />
+      {/* brows, eyes, grin */}
+      <path d="M42.5 42.6l5.5-.4M52 42.2l5.5.4" stroke="#3a2a22" strokeWidth="1.8" strokeLinecap="round" />
+      <circle cx="46" cy="47.5" r="2.2" fill="#1f1b1a" />
+      <circle cx="55" cy="47.5" r="2.2" fill="#1f1b1a" />
+      <circle cx="46.7" cy="46.8" r=".7" fill="#fff" />
+      <circle cx="55.7" cy="46.8" r=".7" fill="#fff" />
+      <path d="M45.5 55.5q4.5 4.2 9 0" fill="#fff" stroke="#8a4f3c" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
