@@ -54,11 +54,11 @@ function subscribeClock(cb: () => void) {
 const getClockSnapshot = () => (clockSnapshot ??= readClock());
 const getServerClockSnapshot = () => null;
 
-export function LocalClock() {
+export function LocalClock({ className = "justify-end" }: { className?: string }) {
   const snapshot = useSyncExternalStore(subscribeClock, getClockSnapshot, getServerClockSnapshot);
   const [time, rel] = snapshot ? snapshot.split("|") : ["--:--:--", ""];
   return (
-    <p className="flex flex-wrap items-center justify-end gap-x-1.5 text-sm text-muted-foreground" title={`My local time in ${site.location}`}>
+    <p className={`flex flex-wrap items-center gap-x-1.5 text-sm text-muted-foreground ${className}`} title={`My local time in ${site.location}`}>
       <MapPin size={15} />
       <span className="whitespace-nowrap font-semibold text-foreground tabular-nums">{time}</span>
       {rel && <span className="whitespace-nowrap">· {rel}</span>}

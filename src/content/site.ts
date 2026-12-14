@@ -54,6 +54,7 @@ export const nav = [
 ] as const;
 
 export const moreNav = [
+  { href: "/hire", label: "Hire me", description: "Availability & how to reach me" },
   { href: "/projects", label: "Projects", description: "Things I've built" },
   { href: "/certifications", label: "Certifications", description: "Licenses & credentials" },
   { href: "/blog", label: "Blog", description: "Notes and write-ups" },

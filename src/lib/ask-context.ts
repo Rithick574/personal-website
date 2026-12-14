@@ -3,6 +3,7 @@ import { about } from "@/content/about";
 import { certifications } from "@/content/certifications";
 import { education } from "@/content/education";
 import { experiences } from "@/content/experience";
+import { hire } from "@/content/hire";
 import { projects } from "@/content/projects";
 import { site } from "@/content/site";
 import { techStack } from "@/content/stack";
@@ -49,11 +50,14 @@ function profile() {
   lines.push("", "## Education", ...education.map((e) => `- ${e.qualification}${e.institution ? `, ${e.institution}` : ""}${e.period ? ` (${e.period})` : ""}`));
   lines.push("", "## Licenses & certifications", ...certifications.map((c) => `- ${c.title} — ${c.issuer}, issued ${c.issued}`));
 
+  lines.push("", "## Availability (from the /hire page)");
+  lines.push(`Status: ${hire.status}. Start: ${hire.start}. Engagement types: ${hire.engagement.join(", ")}. Focus: ${hire.focus.join(", ")}. Time zone: ${hire.timezone} (${hire.timezoneNote}). ${hire.remote}.`);
+
   lines.push("", "## Contact");
   if (site.email) lines.push(`Email: ${site.email}`);
   lines.push(`LinkedIn: ${site.linkedin}`, `GitHub: ${site.github.url}`);
   if (site.x) lines.push(`X: ${site.x}`);
-  lines.push("Pages on this site: /about, /work, /projects, /certifications, /resume, /blog, /guestbook, and the contact form at /#contact.");
+  lines.push("Pages on this site: /hire, /about, /work, /projects, /certifications, /resume, /blog, /guestbook, and the contact form at /#contact.");
   return lines.join("\n");
 }
 
