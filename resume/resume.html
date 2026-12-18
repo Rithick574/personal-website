@@ -1,0 +1,174 @@
+<!doctype html>
+<!--
+  Résumé source. Edit this file, then rebuild the PDF the site serves:
+    npm run resume        (writes public/resume.pdf)
+  Keep it to one A4 page and single-column plain text so applicant tracking systems can read it.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Rithick Parangen – Résumé</title>
+<style>
+  @font-face { font-family: "Geist"; font-weight: 400; src: url("../node_modules/next/dist/compiled/@vercel/og/Geist-Regular.ttf"); }
+  @font-face { font-family: "Geist"; font-weight: 600; src: url("../src/assets/fonts/Geist-SemiBold.ttf"); }
+  @page { size: A4; margin: 11mm 13mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Geist", "Helvetica Neue", Arial, sans-serif; font-size: 9.3pt; line-height: 1.3; color: #18181b; }
+  a { color: inherit; text-decoration: none; }
+  strong { font-weight: 600; }
+
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding-bottom: 8px; border-bottom: 1.5px solid #18181b; }
+  h1 { font-size: 21pt; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+  .role { margin-top: 2px; font-size: 10.5pt; color: #52525b; }
+  .contact { text-align: right; font-size: 8.8pt; color: #3f3f46; line-height: 1.5; }
+  .contact a { color: #1d4ed8; }
+  .sep { color: #a1a1aa; padding: 0 3px; }
+
+  section { margin-top: 8px; }
+  h2 { font-size: 8.6pt; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #52525b; padding-bottom: 3px; margin-bottom: 5px; border-bottom: 1px solid #e4e4e7; }
+  p.summary { color: #27272a; }
+
+  .item { margin-top: 5px; break-inside: avoid; }
+  .item:first-of-type { margin-top: 0; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .title { font-weight: 600; font-size: 10pt; }
+  .meta { color: #52525b; font-size: 8.8pt; white-space: nowrap; }
+  .sub { color: #52525b; font-size: 8.8pt; }
+  .sub a, .links a { color: #1d4ed8; }
+  ul { margin-top: 2px; padding-left: 13px; }
+  li { margin-top: 1px; padding-left: 1px; }
+  li::marker { color: #a1a1aa; }
+  .tech { margin-top: 2px; font-size: 8.6pt; color: #52525b; }
+
+  .skills { display: grid; grid-template-columns: 112px 1fr; row-gap: 2px; column-gap: 8px; }
+  .skills dt { font-weight: 600; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Rithick Parangen</h1>
+      <p class="role">AI Engineer &amp; Full Stack Developer</p>
+    </div>
+    <div class="contact">
+      Kerala, India<span class="sep">·</span><a href="tel:+919539590441">+91 95395 90441</a><span class="sep">·</span><a href="mailto:rithick.online@gmail.com">rithick.online@gmail.com</a><br />
+      <a href="https://rithick.online">rithick.online</a><span class="sep">·</span><a href="https://www.linkedin.com/in/rithick-parangen-678167214/">LinkedIn</a><span class="sep">·</span><a href="https://github.com/Rithick574">GitHub</a><span class="sep">·</span><a href="https://medium.com/@rithick.panoor574">Medium</a><span class="sep">·</span><a href="https://leetcode.com/u/rithickp/">LeetCode</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>Summary</h2>
+    <p class="summary">
+      AI Engineer and Full Stack Developer with 3+ years of experience building HIPAA-grade NestJS systems for healthcare and SaaS,
+      across React, Next.js, Node.js and PostgreSQL. Pairs production discipline with AI-augmented workflows (Claude Code, Cursor, MCP)
+      to ship features fast, keeping a human decision on every architectural call.
+    </p>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+
+    <div class="item">
+      <div class="row"><span class="title">Full Stack Developer · NuvemRx</span><span class="meta">Aug 2025 – Present</span></div>
+      <div class="row">
+        <span class="sub">Healthcare SaaS · Remote (Sharon Hill, Pennsylvania, US) · Full-time</span>
+        <span class="meta">Promoted from Jr. Full Stack Developer, Dec 2026</span>
+      </div>
+      <ul>
+        <li>Build frontend and backend features end to end on a healthcare platform with <strong>React</strong> and <strong>NestJS</strong>.</li>
+        <li>Process large Excel uploads with <strong>Node.js streams</strong> and a <strong>Piscina worker pool</strong>, keeping workbooks out of memory and the event loop free, with job recovery and cleanup when a worker fails.</li>
+        <li>Tune <strong>PostgreSQL</strong> queries and indexes, reading query plans first to find the real bottleneck.</li>
+        <li>Build healthcare data integrations and reporting, with integrity checks and deduplication on submission data.</li>
+        <li>Investigate <strong>Azure</strong> production issues; stopped false uptime alerts across a fleet on Azure Container Apps with keepalive timers, liveness probes and startup-time initialisation.</li>
+        <li>Review pull requests and work with QA from development through testing.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="row"><span class="title">Jr. Full Stack Developer · Louvir</span><span class="meta">Dec 2024 – Aug 2025</span></div>
+      <div class="sub">Remote (Chicago, Illinois, US) · Full-time</div>
+      <ul>
+        <li>Built features across the frontend and backend with <strong>React</strong> and <strong>Node.js</strong>, on <strong>PostgreSQL</strong> and <strong>AWS</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="row"><span class="title">Full Stack Developer · Freelance</span><span class="meta">Until Nov 2024</span></div>
+      <div class="sub">Kerala, India · Self-employed</div>
+      <ul>
+        <li>Built web apps end to end for clients, including the brand site for <strong>Nalkera Foodco</strong>, a Kerala coconut oil producer (Next.js, Tailwind CSS · <a href="https://nalkera.com/">nalkera.com</a>).</li>
+        <li>Helped build <strong>Monis Foods</strong>, meal booking for a Chennai restaurant supplying hostels: React, Redux, Node.js, MongoDB, Razorpay, phone OTP.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+
+    <div class="item">
+      <div class="row"><span class="title">BhagyaRekha · Kerala lottery results app</span><span class="meta links"><a href="https://github.com/Rithick574/bhagyarekha">GitHub</a> · in development</span></div>
+      <ul>
+        <li>Check results by scanning a ticket's barcode, browse past draws, and get last-digit predictions for the lower prizes from a year of results.</li>
+        <li>TypeScript monorepo: <strong>Next.js</strong> + <strong>NestJS</strong> on PostgreSQL, shared <strong>Zod</strong> contracts generating the OpenAPI spec, tests in <strong>Vitest</strong> and <strong>Playwright</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="row"><span class="title">LearnWise · E-learning platform</span><span class="meta links"><a href="https://learnwise-client.vercel.app/">Live</a> · <a href="https://github.com/Rithick574/learnwise-server">GitHub</a></span></div>
+      <ul>
+        <li>Microservices (NestJS, Express, MongoDB) talking over <strong>Kafka</strong>; Socket.io real-time features, Stripe payments; Docker and <strong>Kubernetes</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="row"><span class="title">AI Mock Interview</span><span class="meta links"><a href="https://ai-mock-interview.vercel.app/">Live</a> · <a href="https://github.com/Rithick574/AI-Mock-Interview-App-with-Next-JS">GitHub</a></span></div>
+      <ul>
+        <li>Next.js app where the <strong>Gemini API</strong> writes role-specific questions and rates each spoken answer; Clerk auth, PostgreSQL with Drizzle.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="row"><span class="title">XAUUSD Forex Bot · MetaTrader 5</span><span class="meta links"><a href="https://github.com/Rithick574/XAUUSD-bot-forex">GitHub</a></span></div>
+      <ul>
+        <li>Python gold-trading bot with a 58% success rate: EMA/ADX trend entries, ATR stops, and a <strong>scikit-learn</strong> gradient-boosting filter that vetoes weak signals.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Languages</dt><dd>TypeScript, JavaScript, Python, Dart, Rust</dd>
+      <dt>Frontend</dt><dd>React, Next.js, React Native, Redux, MobX, Tailwind CSS, shadcn/ui</dd>
+      <dt>Backend</dt><dd>Node.js, NestJS, Express, Hono, FastAPI, Bun, Socket.io, WebRTC, REST APIs, microservices</dd>
+      <dt>Data</dt><dd>PostgreSQL, MySQL, MongoDB, Redis, Elasticsearch, Kafka, Prisma, Drizzle, TypeORM</dd>
+      <dt>Cloud &amp; DevOps</dt><dd>Azure, AWS, Docker, Kubernetes, Terraform, GitHub Actions, Nginx, Cloudflare, Vercel</dd>
+      <dt>AI &amp; tools</dt><dd>Claude Code, Cursor, MCP, Gemini API, scikit-learn, pandas, Vitest, Playwright, Git, Postman</dd>
+    </dl>
+  </section>
+
+  <div class="two">
+    <section>
+      <h2>Education</h2>
+      <div class="item"><span class="title">Bachelor of Computer Applications (BCA)</span></div>
+      <div class="item">
+        <div class="row"><span class="title">Diploma in Electronics</span><span class="meta">2018 – 2021</span></div>
+        <div class="sub">Kerala Technical University</div>
+      </div>
+    </section>
+    <section>
+      <h2>Certifications</h2>
+      <div class="item">
+        <div class="row"><span class="title">Cyber Security Cadet – Ethical Hacking</span><span class="meta">Mar 2024</span></div>
+        <div class="sub"><a href="https://www.udemy.com/certificate/UC-df0d73df-2c76-4fd6-a098-682df07769f9/">Udemy</a></div>
+      </div>
+      <div class="item">
+        <div class="row"><span class="title">NISM Equities and Derivatives</span><span class="meta">Aug 2022</span></div>
+        <div class="sub">National Institute of Securities Markets</div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

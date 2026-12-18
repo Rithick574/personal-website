@@ -18,8 +18,8 @@ export const site = {
   email: "rithick.online@gmail.com" as string | null,
   /** WhatsApp — the fastest way to reach me. `url` is a wa.me link (country code, no + or spaces). */
   whatsapp: { number: "+91 95395 90441", url: "https://wa.me/919539590441" } as null | { number: string; url: string },
-  /** TODO(Rithick): put your PDF at public/resume.pdf and set "/resume.pdf". */
-  resumePdf: null as string | null,
+  /** Résumé PDF, built from resume/resume.html with `npm run resume`. */
+  resumePdf: "/resume.pdf" as string | null,
 
   /** Status shown with a green dot (About page, contact card). */
   status: "Building at NuvemRx",

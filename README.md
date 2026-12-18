@@ -57,7 +57,6 @@ All personal content is in `src/content/`. Components only read from there, and 
 
 - **Cover (optional):** the animated scene in `CoverArt.tsx` is the default. To use your own image or video instead, add it to `public/images/` and set `site.banner`.
 - **Music:** add more audio files to `public/music/` and add `{ title, artist, src }` entries to `site.playlist`. The Next button turns on once there are two or more tracks.
-- **Resume:** add `public/resume.pdf` and set `site.resumePdf: "/resume.pdf"`.
 - **Louvir:** add what you worked on in `experience.ts`. LinkedIn only lists its skills.
 - **Freelance:** add the start date, and some projects if you can share them, in `experience.ts`.
 - **Education:** add the college names and years in `education.ts`.
@@ -101,6 +100,16 @@ Visitors sign in with **Google** or **GitHub** and leave a note. Notes can be li
 Add the same variables in Vercel → Project → Settings → Environment Variables and redeploy.
 
 **Limits:** notes are up to 500 characters, 3 per person per day. Only the display name and the note are stored, never emails. The cookie holds a signed session for 30 days.
+
+## Résumé
+
+The PDF at `/resume.pdf` (shown on `/resume` and behind every Resume button) is built from `resume/resume.html`. Edit the HTML, then run:
+
+```bash
+npm run resume   # prints resume/resume.html to public/resume.pdf with headless Chrome
+```
+
+It looks for Chrome in the usual places; set `CHROME_PATH` if yours is elsewhere. Keep it to one A4 page and a single column of plain text, so applicant tracking systems can read it.
 
 ## Ask page (`/ask`)
 
