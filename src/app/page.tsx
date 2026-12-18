@@ -15,7 +15,7 @@ import { posts } from "@/content/blog";
 import { certifications } from "@/content/certifications";
 import { education } from "@/content/education";
 import { experiences } from "@/content/experience";
-import { projects } from "@/content/projects";
+import { featuredProjects } from "@/content/projects";
 import { site } from "@/content/site";
 import { techStack } from "@/content/stack";
 
@@ -74,7 +74,7 @@ export default function HomePage() {
       <section aria-labelledby="projects" className="mt-20">
         <SectionHeading id="projects" title="Projects" />
         <div className="grid gap-5 md:grid-cols-2">
-          {projects.slice(0, 4).map((p) => (
+          {featuredProjects.map((p) => (
             <ProjectCard key={p.slug} project={p} />
           ))}
         </div>

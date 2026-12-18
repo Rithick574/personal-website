@@ -14,6 +14,7 @@ export function ProjectImage({ project, className = "" }: { project: Project; cl
         src={project.image}
         alt={`${project.name} ${project.mockup ? "illustration" : "screenshot"}`}
         className={`size-full object-cover object-top ${className}`}
+        style={project.imagePosition ? { objectPosition: project.imagePosition } : undefined}
       />
       {project.mockup && (
         <span className="absolute right-2 bottom-2 rounded-md border bg-background/85 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground backdrop-blur-sm">

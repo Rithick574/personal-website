@@ -6,6 +6,8 @@ export type Project = {
   repo: string | null;
   live: string | null;
   image: string | null; // screenshot in public/images/projects
+  /** CSS object-position for the cropped card image (default "top"), e.g. "24% top" to keep a logo on the left in view. */
+  imagePosition?: string;
   /** true when `image` is an illustration rather than a real screenshot (shows an "Illustration" tag). */
   mockup?: boolean;
   summary: string;
@@ -56,6 +58,7 @@ export const projects: Project[] = [
     repo: "https://github.com/Rithick574/learnwise-server",
     live: "https://learnwise-client.vercel.app/",
     image: "/images/projects/learnwise.jpg",
+    imagePosition: "24% top",
     summary:
       "An e-learning platform with a backend split into microservices that talk over Kafka, real-time features over Socket.io and payments through Stripe.",
     stack: ["React", "TypeScript", "NestJS", "Express", "MongoDB", "Kafka", "Socket.io", "Stripe", "Docker", "Kubernetes"],
@@ -194,3 +197,9 @@ export const projects: Project[] = [
     ],
   },
 ];
+
+/** Shown on the home page, in this order. "Show all projects" links to /projects, which lists every project above. */
+export const featuredSlugs = ["nalkera", "learnwise"];
+export const featuredProjects = featuredSlugs
+  .map((slug) => projects.find((p) => p.slug === slug))
+  .filter((p): p is Project => Boolean(p));
