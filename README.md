@@ -26,6 +26,18 @@ npm run lint
 npm run build    # production build (npm start serves it)
 ```
 
+## Fork it
+
+Like the site? Fork it and build your own. Take the whole thing or just the parts that inspire you. The code is [MIT licensed](LICENSE). If it helped, [buy me a beer](https://buymeacoffee.com/rithickpanp) 🍺
+
+Before you deploy your fork, swap my details for yours. Otherwise your site will show my name, photo, phone number and résumé:
+
+1. **Content:** rewrite everything in `src/content/` (see [Editing content](#editing-content)). In `site.ts`, change the name, bio, `url`, email, WhatsApp number, social links, `repo`, `buyMeACoffee` and `visitorCounter.namespace` (or set them to `null`).
+2. **Images:** replace or delete my files in `public/images/`: `avatar.jpg`, `signature.png`, `logos/`, `previews/` and `projects/`.
+3. **Music:** delete `public/music/leanin-slowed.m4a` and add your own tracks. That song belongs to its artist, not to me, and it isn't covered by the MIT license.
+4. **Search Console:** delete `public/google*.html`. It verifies *my* domain; Google will give you your own file.
+5. **Secrets:** copy `.env.example` to `.env` and use your own keys. The guestbook and Ask page stay switched off until you do (see the sections below).
+
 ## Editing content
 
 All personal content is in `src/content/`. Components only read from there, and any field set to `null` is hidden.
@@ -120,3 +132,17 @@ Free models have daily request limits on OpenRouter. Adding a few dollars of cre
 - **The cat:** it is [oneko.js](https://github.com/adryd325/oneko.js) (MIT), served from `public/oneko/`. One local change was made to the script: optional `data-start-x` / `data-start-y` attributes, so that on phones the cat starts in the bottom-right corner. You can toggle the cat from the ⌘K palette.
 - **Not included:** the reference site's Insights (visitors/views) chart. It needs an analytics service.
 - **`portfolio-v1.0/`:** a separate reference repo. It is gitignored and excluded from lint and type checks.
+
+## License
+
+The code is [MIT](LICENSE): use it, change it, ship it. Keep the copyright notice in the `LICENSE` file.
+
+The license covers the code, not my personal content. My name, bio, work history, photos, signature, logos and screenshots in `src/content/` and `public/images/` stay mine, so please replace them with your own.
+
+Third-party pieces keep their own licenses:
+- [oneko.js](https://github.com/adryd325/oneko.js) (MIT), in `public/oneko/` with its `LICENSE`.
+- Flag icons from [flag-icons](https://github.com/lipis/flag-icons) (MIT), in `public/flags/`.
+- [Geist](https://vercel.com/font) fonts (SIL Open Font License), in `src/assets/fonts/`.
+- The song in `public/music/`, which belongs to its artist.
+
+The layout and style are inspired by [abhishekpp.site](https://www.abhishekpp.site/).
