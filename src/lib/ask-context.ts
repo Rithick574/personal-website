@@ -58,6 +58,8 @@ function profile() {
   if (site.email) lines.push(`Email: ${site.email}`);
   lines.push(`LinkedIn: ${site.linkedin}`, `GitHub: ${site.github.url}`);
   if (site.x) lines.push(`X: ${site.x}`);
+  if (site.repo) lines.push(`This site's source code (free to fork for inspiration): ${site.repo}`);
+  if (site.buyMeACoffee) lines.push(`Buy me a coffee / beer (tips, if the site or repo helped): ${site.buyMeACoffee}`);
   lines.push("Pages on this site: /hire, /about, /work, /projects, /certifications, /resume, /blog, /guestbook, and the contact form at /#contact.");
   return lines.join("\n");
 }

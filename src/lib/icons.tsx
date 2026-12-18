@@ -2,7 +2,7 @@ import type { LucideIcon } from "lucide-react";
 import { Bot, CandlestickChart, Hexagon, SquareTerminal } from "lucide-react";
 import {
   siAntdesign, siApachekafka, siBootstrap, siBun, siClaude, siClerk, siCloudflare, siCloudinary, siDart,
-  siCursor, siDbeaver, siFirebase, siNumpy, siPandas, siRazorpay, siScikitlearn, siVite, siVitest, siWhatsapp, siZod, siDocker, siDrizzle, siEjs, siElasticsearch, siExpress, siFastapi, siGit,
+  siCursor, siDbeaver, siFirebase, siNumpy, siPandas, siRazorpay, siScikitlearn, siVite, siVitest, siWhatsapp, siBuymeacoffee, siZod, siDocker, siDrizzle, siEjs, siElasticsearch, siExpress, siFastapi, siGit,
   siGithub, siGithubactions, siGitlab, siGooglegemini, siHandlebarsdotjs, siHono, siJavascript, siKubernetes, siMobx,
   siMongodb, siMysql, siNestjs, siNextdotjs, siNginx, siNodedotjs, siNotion, siPostgresql, siPostman,
   siPrisma, siPython, siReact, siRedis, siRedux, siRust, siShadcnui, siSocketdotio, siStripe,
@@ -72,6 +72,14 @@ export function GithubIcon({ size = 18 }: { size?: number }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" width={size} height={size} fill="currentColor">
       <path d={siGithub.path} />
+    </svg>
+  );
+}
+
+export function BuyMeACoffeeIcon({ size = 18 }: { size?: number }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" width={size} height={size} fill="currentColor">
+      <path d={siBuymeacoffee.path} />
     </svg>
   );
 }
