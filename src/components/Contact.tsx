@@ -1,6 +1,6 @@
-import { ArrowUpRight, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import { site } from "@/content/site";
-import { GithubIcon, LinkedinIcon, WhatsappIcon, XIcon } from "@/lib/icons";
+import { EmailIcon, GithubIcon, LinkedinIcon, WhatsappIcon, XIcon } from "@/lib/icons";
 import { ContactForm } from "./ContactForm";
 import { GreenDot, Label } from "./ui";
 
@@ -12,7 +12,7 @@ export function Contact() {
       title: "Chat on WhatsApp",
       sub: `${site.whatsapp.number} · fastest response`,
     },
-    site.email && { href: `mailto:${site.email}`, icon: <Mail size={17} strokeWidth={1.7} />, title: "Email me", sub: site.email },
+    site.email && { href: `mailto:${site.email}`, icon: <EmailIcon size={17} />, title: "Email me", sub: site.email },
     { href: site.linkedin, icon: <LinkedinIcon size={17} />, title: "Connect on LinkedIn", sub: "Work and professional connections" },
     site.x
       ? { href: site.x, icon: <XIcon size={15} />, title: "Say hello on X", sub: "Quick conversations and ideas" }

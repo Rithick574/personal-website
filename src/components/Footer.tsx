@@ -4,7 +4,7 @@ import { site } from "@/content/site";
 import { BuyMeACoffeeIcon, GithubIcon, LinkedinIcon, WhatsappIcon, XIcon } from "@/lib/icons";
 import { PeekCat } from "./PeekCat";
 
-const btn = "flex size-8 items-center justify-center rounded-md border bg-background text-muted-foreground hover:text-foreground";
+const btn = "flex size-8 items-center justify-center rounded-md border bg-background text-foreground transition-colors hover:bg-muted";
 
 export function Footer() {
   return (

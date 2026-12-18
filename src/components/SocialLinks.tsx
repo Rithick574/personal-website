@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { useRef, useState, type FocusEvent, type PointerEvent, type ReactNode } from "react";
-import { Check, Copy, FileText, Mail, SquareTerminal } from "lucide-react";
+import { Check, Copy, FileText, SquareTerminal } from "lucide-react";
 import { site } from "@/content/site";
-import { GithubIcon, LinkedinIcon, WhatsappIcon, XIcon } from "@/lib/icons";
+import { EmailIcon, GithubIcon, LinkedinIcon, WhatsappIcon, XIcon } from "@/lib/icons";
 import { openPalette } from "./CommandPalette";
 
 const CARD_W = 300;
-const iconLink = "inline-flex rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground";
+const iconLink = "inline-flex rounded-md p-1.5 text-foreground transition-transform hover:-translate-y-0.5 hover:bg-muted";
 
 /* ------------------------------------------------------------------ card bodies */
 
@@ -217,12 +217,12 @@ export function SocialLinks() {
         <WithPreview
           trigger={
             <a href={`mailto:${site.email}`} aria-label="Email" className={iconLink}>
-              <Mail size={19} strokeWidth={1.7} />
+              <EmailIcon size={19} />
             </a>
           }
           card={
             <BoxCard
-              icon={<Mail size={20} strokeWidth={1.7} />}
+              icon={<EmailIcon size={20} />}
               heading="Get in touch"
               value={site.email}
               copy={{ value: site.email, label: "email address" }}

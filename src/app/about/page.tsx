@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import { Mail } from "lucide-react";
 import { Education } from "@/components/Education";
 import { BackLink, Container, GreenDot, Rich } from "@/components/ui";
 import { about } from "@/content/about";
 import { education } from "@/content/education";
 import { site } from "@/content/site";
-import { GithubIcon, LinkedinIcon, XIcon } from "@/lib/icons";
+import { EmailIcon, GithubIcon, LinkedinIcon, XIcon } from "@/lib/icons";
 
 export const metadata: Metadata = { title: "About" };
 
@@ -33,7 +32,7 @@ function Hand({ text }: { text: string }) {
   );
 }
 
-const iconBtn = "flex size-9 items-center justify-center rounded-md border bg-background text-muted-foreground hover:text-foreground";
+const iconBtn = "flex size-9 items-center justify-center rounded-md border bg-background text-foreground transition-colors hover:bg-muted";
 
 export default function AboutPage() {
   return (
@@ -122,7 +121,7 @@ export default function AboutPage() {
         <div className="mt-5 flex gap-2">
           {site.email && (
             <a href={`mailto:${site.email}`} aria-label="Email" className={iconBtn}>
-              <Mail size={16} />
+              <EmailIcon size={16} />
             </a>
           )}
           {site.x && (

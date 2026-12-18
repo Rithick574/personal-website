@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowRight, FileText, Mail, MapPin, Phone, Sparkles } from "lucide-react";
+import { ArrowRight, FileText, MapPin, Phone, Sparkles } from "lucide-react";
 import { CopyEmail } from "@/components/CopyEmail";
 import { LocalClock } from "@/components/HeroClient";
 import { Container, Label, PageHeader } from "@/components/ui";
 import { hire } from "@/content/hire";
 import { site } from "@/content/site";
-import { LinkedinIcon, WhatsappIcon } from "@/lib/icons";
+import { EmailIcon, LinkedinIcon, WhatsappIcon } from "@/lib/icons";
 
 export const metadata: Metadata = {
   title: "Hire me",
@@ -106,7 +106,7 @@ export default function HirePage() {
             </ContactRow>
           )}
           {site.email && (
-            <ContactRow icon={<Mail size={17} strokeWidth={1.7} />} label="Email">
+            <ContactRow icon={<EmailIcon size={17} />} label="Email">
               <CopyEmail email={site.email} />
             </ContactRow>
           )}
@@ -150,7 +150,7 @@ export default function HirePage() {
                 : "inline-flex h-10 items-center gap-2 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground hover:opacity-90"
             }
           >
-            <Mail size={16} />
+            <EmailIcon size={16} />
             Email me
           </a>
           <Link href="/resume" className="inline-flex h-10 items-center gap-2 rounded-full border bg-background px-5 text-sm font-medium hover:bg-muted">
