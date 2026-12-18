@@ -16,6 +16,10 @@ export const metadata: Metadata = {
   ...(site.url && { metadataBase: new URL(site.url) }),
   title: { default: `${site.name} | ${site.title}`, template: `%s | ${site.name}` },
   description: site.bio,
+  // Link previews. Pages that set a title/description pass them on to og:/twitter: tags;
+  // the images come from the opengraph-image files (app/ and app/projects/[slug]/).
+  openGraph: { type: "website", siteName: site.name, locale: "en_IN" },
+  twitter: { card: "summary_large_image", ...(site.x && { creator: `@${site.x.split("/").pop()}` }) },
 };
 
 export const viewport: Viewport = {

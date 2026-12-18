@@ -6,6 +6,7 @@ import { Education } from "@/components/Education";
 import { ExperienceAccordion } from "@/components/ExperienceItem";
 import { GithubActivity } from "@/components/GithubActivity";
 import { Hero } from "@/components/Hero";
+import { PersonJsonLd } from "@/components/PersonJsonLd";
 import { ProjectCard } from "@/components/ProjectCard";
 import { QuoteCard } from "@/components/QuoteCard";
 import { ShipReplay } from "@/components/ShipReplay";
@@ -21,6 +22,7 @@ import { techStack } from "@/content/stack";
 export default function HomePage() {
   return (
     <Container className="pb-8">
+      <PersonJsonLd />
       <Hero />
       <GithubActivity />
 
