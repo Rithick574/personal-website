@@ -77,6 +77,17 @@ export function GithubIcon({ size = 18 }: { size?: number }) {
   );
 }
 
+/** Medium's mark: three ellipses (reads better than the wordmark at small sizes). */
+export function MediumIcon({ size = 18 }: { size?: number }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" width={size} height={size} fill="currentColor" className="shrink-0">
+      <ellipse cx="6.6" cy="12" rx="6.6" ry="6.6" />
+      <ellipse cx="17" cy="12" rx="3.3" ry="6.2" />
+      <ellipse cx="22.6" cy="12" rx="1.3" ry="5.6" />
+    </svg>
+  );
+}
+
 export function BuyMeACoffeeIcon({ size = 18 }: { size?: number }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" width={size} height={size} fill="currentColor">

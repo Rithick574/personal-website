@@ -9,17 +9,19 @@ import { Hero } from "@/components/Hero";
 import { PersonJsonLd } from "@/components/PersonJsonLd";
 import { ProjectCard } from "@/components/ProjectCard";
 import { QuoteCard } from "@/components/QuoteCard";
+import { PostLink, SourceBadge } from "@/components/PostLink";
 import { ShipReplay } from "@/components/ShipReplay";
 import { Container, Label, SectionHeading, ShowAll, TechChip } from "@/components/ui";
-import { posts } from "@/content/blog";
 import { certifications } from "@/content/certifications";
 import { education } from "@/content/education";
 import { experiences } from "@/content/experience";
 import { featuredProjects } from "@/content/projects";
 import { site } from "@/content/site";
 import { techStack } from "@/content/stack";
+import { getAllPosts } from "@/lib/medium";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const posts = await getAllPosts();
   return (
     <Container className="pb-8">
       <PersonJsonLd />
@@ -99,18 +101,19 @@ export default function HomePage() {
           <SectionHeading id="blog" title="Blog" />
           <ul className="flex flex-col gap-8">
             {posts.slice(0, 3).map((p) => (
-              <li key={p.slug} className="flex items-center gap-6">
+              <li key={p.key} className="flex items-center gap-6">
                 <div className="flex-1">
-                  <h3 className="text-[17px] font-semibold">{p.title}</h3>
+                  <h3 className="flex flex-wrap items-center gap-2 text-[17px] font-semibold">
+                    {p.title}
+                    <SourceBadge post={p} />
+                  </h3>
                   <p className="mt-1 text-sm text-muted-foreground">{p.description}</p>
                   <p className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground">
                     <Calendar size={12} />
                     {new Date(p.date).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
                   </p>
                 </div>
-                <Link href={`/blog/${p.slug}`} className="flex shrink-0 items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
-                  Read more <ArrowRight size={14} />
-                </Link>
+                <PostLink post={p} />
               </li>
             ))}
           </ul>

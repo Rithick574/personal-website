@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowUpRight, Cat, FileText, Home, Moon, Search } from "lucide-react";
 import { moreNav, nav, site } from "@/content/site";
-import { BuyMeACoffeeIcon, EmailIcon, GithubIcon, LinkedinIcon, WhatsappIcon, XIcon } from "@/lib/icons";
+import { BuyMeACoffeeIcon, EmailIcon, GithubIcon, MediumIcon, LinkedinIcon, WhatsappIcon, XIcon } from "@/lib/icons";
 import { toggleOneko } from "./Oneko";
 import { toggleTheme } from "./theme";
 
@@ -37,6 +37,9 @@ export function CommandPalette() {
       : []),
     ...(site.email
       ? [{ id: "mail", group: "Socials", label: "Email", icon: <EmailIcon size={16} />, run: () => window.location.assign(`mailto:${site.email}`) }]
+      : []),
+    ...(site.medium
+      ? [{ id: "medium", group: "Socials", label: "Medium", icon: <MediumIcon size={16} />, external: true, run: () => open(site.medium!) }]
       : []),
     ...(site.buyMeACoffee
       ? [{ id: "bmc", group: "Socials", label: "Buy me a beer", icon: <BuyMeACoffeeIcon size={16} />, external: true, run: () => open(site.buyMeACoffee!) }]

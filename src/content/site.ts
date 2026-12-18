@@ -43,6 +43,8 @@ export const site = {
   } as { github: string | null; linkedin: string | null; x: string | null },
   /** This site's source — the footer invites people to fork it. null hides that note. */
   repo: "https://github.com/Rithick574/personal-website" as string | null,
+  /** Medium profile. Its articles are listed with the blog posts (read from the RSS feed, refreshed hourly). null hides them. */
+  medium: "https://medium.com/@rithick.panoor574" as string | null,
   /** Tip jar, shown in the footer and ⌘K as "Buy me a beer". null hides it. */
   buyMeACoffee: "https://buymeacoffee.com/rithickpanp" as string | null,
   linkedin: "https://www.linkedin.com/in/rithick-parangen-678167214/",

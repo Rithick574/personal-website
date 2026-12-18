@@ -1,11 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, Calendar, Search } from "lucide-react";
-import { posts } from "@/content/blog";
+import { Calendar, Search } from "lucide-react";
+import type { BlogItem } from "@/lib/medium";
+import { PostLink, SourceBadge } from "./PostLink";
 
-export function BlogList() {
+export function BlogList({ posts }: { posts: BlogItem[] }) {
   const [q, setQ] = useState("");
   const [tag, setTag] = useState("All");
   const tags = ["All", ...Array.from(new Set(posts.flatMap((p) => p.tags))).sort()];
@@ -56,9 +56,12 @@ export function BlogList() {
       ) : (
         <ul className="mt-8 flex flex-col">
           {visible.map((p) => (
-            <li key={p.slug} className="flex items-center gap-6 py-5">
+            <li key={p.key} className="flex items-center gap-6 py-5">
               <div className="flex-1">
-                <h2 className="text-[17px] font-semibold">{p.title}</h2>
+                <h2 className="flex flex-wrap items-center gap-2 text-[17px] font-semibold">
+                  {p.title}
+                  <SourceBadge post={p} />
+                </h2>
                 <p className="mt-1 text-sm text-muted-foreground">{p.description}</p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {p.tags.map((t) => (
@@ -72,9 +75,7 @@ export function BlogList() {
                   {new Date(p.date).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
                 </p>
               </div>
-              <Link href={`/blog/${p.slug}`} className="flex shrink-0 items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
-                Read more <ArrowRight size={14} />
-              </Link>
+              <PostLink post={p} />
             </li>
           ))}
           {visible.length === 0 && <li className="py-10 text-center text-sm text-muted-foreground">No posts match.</li>}

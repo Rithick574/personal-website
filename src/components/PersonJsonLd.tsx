@@ -27,7 +27,7 @@ export function PersonJsonLd() {
     knowsAbout: ["Full stack development", "AI engineering", ...techStack.filter((t) =>
       ["TypeScript", "React", "Next.js", "Node.js", "NestJS", "PostgreSQL", "Docker", "Kubernetes", "AWS"].includes(t),
     )],
-    sameAs: [site.github.url, site.linkedin, site.x].filter(Boolean),
+    sameAs: [site.github.url, site.linkedin, site.x, site.medium].filter(Boolean),
   };
   const jsonLd = {
     "@context": "https://schema.org",
